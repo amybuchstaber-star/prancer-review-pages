@@ -2891,7 +2891,7 @@ footer>.stamps{margin-top:26px;border-top:1px solid var(--card-edge);padding-top
     <div class="label">
       <span class="once">Once upon an <span data-ed="month">October</span>,</span>
       <div class="dept" style="margin-bottom:14px">Postmarked with love from our pantry</div>
-      <h1><span class="w">Feed</span> <span class="w">what</span> <span class="w"><em>feeds</em></span> <span class="w"><em>you.</em></span></h1>
+      <h1><span class="w">Feed</span> <span class="w">what</span><br class="m-br"> <span class="w"><em>feeds</em></span> <span class="w"><em>you.</em></span></h1>
       <p class="sub">A whole-food fiber blend that stirs into real, spreadable jam in two minutes flat. 6g of gut-loving fiber in every spoonful.</p>
       <div class="cta" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a class="btn" href="#home/pantry">Shop JamPact <svg class="arrow" viewBox="0 0 24 10"><path d="M0 5h22M18 1l4 4-4 4"/></svg></a><a class="tlink" href="#story">Our story</a></div>
     </div>
@@ -3364,7 +3364,7 @@ footer>.stamps{margin-top:26px;border-top:1px solid var(--card-edge);padding-top
 <div class="seasons rv d1"> <article><img src="pp/photos__garden-breakfast.webp" alt=""><div class="t"><span class="k">Spring · the lightbulb moment</span><h3>Clearing out the clutter.</h3><p>Tired of complicated protocols and chalky powders that never delivered, Amy started digging into why foundational gut fiber was missing from modern women's routines.</p></div></article> <article><img src="pp/photos__strawberry-picking.webp" alt=""><div class="t"><span class="k">Summer · batch nº 1</span><h3>The very first jam sets up.</h3><p>Testing whole seeds, roots, and fruit fibers in her own kitchen one afternoon, Amy stirred tart cherry juice into Batch Nº 1, and watched it turn into bright, delicious jam in two minutes flat.</p></div></article> <article><img src="pp/photos__oct__desk.webp" alt=""><div class="t"><span class="k">Autumn · postmarked with love</span><h3>Building a world worth lingering in.</h3><p>Pitcher Perfect joined the lineup to pair fiber with true hydration, wrapped up in linen textures, wax seals, monthly recipe calendars, and handwritten warmth.</p></div></article> <article><img src="pp/photos__amy-winter__19-snowy-village-dress.webp" alt=""><div class="t"><span class="k">Winter · the doors open</span><h3>From our pantry to yours.</h3><p>The first parcels head out across the country, landing on kitchen counters, simplifying mornings, and helping women feel genuinely good in their bodies again.</p></div></article> </div></section>
 <section class="sec athome"><div class="sec-head rv"><div><span class="dept">A personal note</span><h2>From my kitchen <em>to yours.</em></h2></div></div>
 <div class="athome-grid rv d1">
-  <div class="founder note"><div class="paper"><span class="ldate">from Amy's kitchen · <span data-ed="month">November</span> 2026</span><img class="wax" src="pp/identity__wax-seal-transparent.webp" alt=""><span class="dept" style="margin-bottom:18px">Postmarked with love</span><div class="salute">Hi friend,</div><p>I started Postmark Pantry because I was so tired of wellness feeling like a second job, and an expensive, disappointing one at that.</p><p>I wanted something <strong class="hl">warm, honest, and genuinely effective</strong>. Something you'd happily leave sitting next to your toaster instead of shoving behind the baking soda. Something your kids could eat alongside you, that tastes like a Saturday morning treat while quietly doing deep, foundational work for your gut and hormones.</p><p>Whether you're spreading JamPact on sourdough before rushing out the door or pouring Pitcher Perfect over ice at three o'clock, I hope these jars make <strong class="hl">your day feel a little brighter, and your body feel a whole lot better</strong>.</p><div class="sign2"><span>Postmarked with love from our pantry,</span><b>Amy</b></div></div></div>
+  <div class="founder note"><div class="paper"><span class="ldate">from Amy's kitchen · <span data-ed="month">November</span> 2026</span><img class="wax" src="pp/identity__wax-seal-transparent.webp" alt=""><span class="dept" style="margin-bottom:18px">Postmarked with love</span><div class="salute">Hi friend,</div><p>I started Postmark Pantry because I was so tired of wellness feeling like a second job, and an expensive, disappointing one at that.</p><p>I wanted something <strong class="hl">warm, honest, and genuinely effective</strong>. Something you'd happily leave sitting next to your toaster<span class="dk-only"> instead of shoving behind the baking soda</span>.<span class="dk-only"> Something your kids could eat alongside you, that tastes like a Saturday morning treat while quietly doing deep, foundational work for your gut and hormones.</span></p><p><span class="dk-only">Whether you're spreading JamPact on sourdough before rushing out the door or pouring Pitcher Perfect over ice at three o'clock, </span>I hope these jars make <strong class="hl">your day feel a little brighter, and your body feel a whole lot better</strong>.</p><div class="sign2"><span>Postmarked with love from our pantry,</span><b>Amy</b></div></div></div>
   <div class="ahrow">
   <figure class="ah p1" style="--r:-2.2deg"><span class="tape" aria-hidden="true"></span><img src="pp/photos__amy__12-country-gate.webp" data-win="pp/photos__amy-winter__15-window-winter-drink.webp" alt="" loading="lazy"></figure>
   <figure class="ah p2" style="--r:1.6deg"><span class="tape" aria-hidden="true"></span><img src="pp/photos__amy__18-porch-dog-affection-b.webp" data-win="pp/photos__amy-winter__18-winter-pantry.webp" alt="" loading="lazy"></figure>
@@ -4188,7 +4188,7 @@ const BK=/*BKMETA*/{"files": {"s1": "pp/blender__book5-spread1.webp", "s2": "pp/
       spread=n+1}else{const n=spread-1;await play(n,-1);spread=n}
     await show(spread);busy=false;ui();const sc=root.querySelector('.bk-scroll');if(sc&&sc.scrollWidth>sc.clientWidth+4)sc.scrollTo({left:dir>0?0:sc.scrollWidth,behavior:'smooth'})}
   nx.addEventListener('click',()=>turn(1));pv.addEventListener('click',()=>turn(-1));
-  root.querySelector('.bk-hit.next').addEventListener('click',()=>turn(1));root.querySelector('.bk-hit.prev').addEventListener('click',()=>turn(-1));
+  root.querySelector('.bk-hit.next').addEventListener('click',()=>turn(1));root.querySelector('.bk-hit.prev').addEventListener('click',()=>turn(matchMedia('(max-width:700px)').matches?1:-1)); /* phones: any tap on a page moves forward */
   root.tabIndex=-1;root.addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
   show(1);ui();
   /* fetch the page-turn frames once the book is near the screen */
@@ -4721,7 +4721,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
       draw(cur);if(run)requestAnimationFrame(step)}
     function place(){tick=false;var r=day.getBoundingClientRect(),a=arc.getBoundingClientRect(),h=hrs.getBoundingClientRect(),vh=window.innerHeight;if(r.bottom<-200||r.top>vh+200)return;
       /* starts as the arc comes into view, ends when the four cards sit at the middle of the screen */
-      var d=(h.top+h.height/2)-a.top,start=vh*.88,end=vh*.5-d;
+      var d=(h.top+h.height/2)-a.top,start=vh*.88,end=window.innerWidth<=700?vh*.36:vh*.5-d; /* phones: the sun lands while the arc is still on screen */
       goal=RM?1:Math.max(0,Math.min(1,(start-a.top)/Math.max(120,start-end)));
       if(RM){cur=goal;draw(cur);return}
       if(!run){run=true;requestAnimationFrame(step)}}
@@ -4965,6 +4965,82 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 .story-hero .sh-card{background:rgba(250,244,234,.66)!important}
 </style>
 
+<style id="r1202m">
+/* ===== Mobile review round, Dec 2 2026 (postmark-pantry-mobile-v1 comments) ===== */
+.m-br{display:none}
+.m-only{display:none}
+/* footer line in Postmark red */
+.fgrid .tag{color:var(--red)!important}
+/* side-by-side ledgers read like the homepage checklist: boxes, a red X, a red check, no strike-through */
+.cmp2 .was{display:flex!important;align-items:center;gap:14px;position:relative;font-family:var(--did)!important;font-style:normal!important;font-size:clamp(18px,1.55vw,22px)!important;line-height:1.3!important;color:var(--ink-2)!important;text-decoration:none!important}
+.cmp2 .was::before{content:"";flex:none;width:22px;height:22px;box-sizing:border-box;border:1.5px solid var(--ink-3);border-radius:3px;background:rgba(251,247,238,.7)}
+.cmp2 .was::after{display:block!important;content:"\2715"!important;position:absolute!important;left:0!important;right:auto!important;top:50%!important;width:22px!important;height:auto!important;background:none!important;border-radius:0!important;opacity:1!important;font-family:var(--hand,"Caveat",cursive);font-size:34px;line-height:0;text-align:center;color:var(--red);transform:scale(0) rotate(-20deg)!important;transform-origin:center!important;transition:transform .45s cubic-bezier(.3,1.5,.5,1)!important}
+.cmp2.in li .was::after,.cmp2.in li:hover .was::after{transform:scale(1) rotate(-6deg)!important}
+.cmp2.in li:nth-child(1) .was::after{transition-delay:.7s!important}.cmp2.in li:nth-child(2) .was::after{transition-delay:1.3s!important}.cmp2.in li:nth-child(3) .was::after{transition-delay:1.9s!important}
+.cmp2 li:hover .was{color:var(--ink-2)!important}
+.cmp2 .now{position:relative;align-items:center!important;gap:14px!important;font-style:normal!important;font-size:clamp(20px,1.85vw,26px)!important;line-height:1.25!important;margin-top:12px!important}
+.cmp2 .now::before{width:22px!important;height:22px!important;box-sizing:border-box;border:1.5px solid var(--red)!important;border-radius:3px;background:rgba(251,247,238,.7);transform:none!important}
+.cmp2 .now::after{content:"\2713";position:absolute;left:0;top:50%;width:22px;font-family:var(--hand,"Caveat",cursive);font-size:30px;line-height:0;text-align:center;color:var(--red);transform:translate(2px,-2px) rotate(-4deg)}
+.cmp2 .foot{display:none!important}
+@media(prefers-reduced-motion:reduce){.cmp2 .was::after{transition:none!important;transform:scale(1) rotate(-6deg)!important}}
+
+@media(max-width:700px){
+ .m-br{display:inline}
+ .m-only{display:inline}
+ .dk-only{display:none!important}
+ /* pantry headline: two lines, nearly edge to edge */
+ #h-pantry{font-size:clamp(26px,8.1vw,37px)!important;max-width:none!important;margin-left:-8px!important;margin-right:-8px!important;letter-spacing:-.005em}
+ /* tighter section spacing */
+ .sec{padding-bottom:32px!important}
+ .fibersec{padding-top:26px!important}
+ #pantry{padding-bottom:10px!important}
+ .chap{padding-top:28px!important;padding-bottom:28px!important}
+ .sec.athome{padding-top:22px!important}
+ .fday{margin-top:44px!important}
+ /* fiber chart: no stacked gaps between paragraphs; jars sit right under the sheet, side by side */
+ .fgap{gap:0!important}
+ .fgap>.fhead{margin-bottom:16px!important}
+ .fgap .fcopy>p{margin-bottom:14px!important}
+ .fgap .fcopy>p+p{margin-top:0!important}
+ .fgap>.fsheet{margin-top:14px!important}
+ .fgap>.fctl{display:flex!important;flex-direction:column;order:6!important}
+ .fgap>.fctl .fadd{order:-2}
+ .fgap>.fctl .fhint{order:-1}
+ .fgap>.fcopy>.fadd{order:6!important}
+ .fgap>.fcopy>.fhint{order:6!important}
+ .fgap>.fcopy>.fcount{order:7!important}
+ .fgap>.fcopy>.fsource,.fgap>.fcopy>.fwhy,.fgap>.fcopy>ol,.fgap>.fcopy>.fbens{order:8!important}
+ .fgap .fadd{flex-wrap:nowrap!important;gap:8px!important;margin-top:16px!important;justify-content:stretch!important}
+ .fgap .ftog{flex:1 1 0!important;min-width:0;padding:8px 8px 8px 6px!important;gap:8px!important}
+ .fgap .ftog img{width:30px!important}
+ .fgap .ftog b{font-size:15.5px!important;line-height:1.15!important}
+ .fgap .ftog i{font-size:12px!important;line-height:1.25!important}
+ .fgap .fhint{margin:8px 0 0 6px!important;font-size:19px!important}
+ .fgap>.fcopy>.fcount,.fgap>.fctl .fcount{margin:18px 0 4px!important}
+ .fpdp .sec-head{margin-bottom:12px!important}
+ .fgap>.fcopy>ol.fwork{margin-top:12px!important}
+ .fgap .fsource{margin-top:14px!important}
+ /* making JamPact: the bowl tucks up under the small photo */
+ .filmstack{grid-template-rows:auto auto 1fr!important}
+ .filmstack .need{grid-row:2 / span 2!important;align-self:start!important}
+ .filmstack .mfill{grid-row:3!important;margin-top:0!important;align-self:start!important}
+ /* storybook: tap a page to turn it, no arrow button */
+ .lore .bk-btn{display:none!important}
+ .lore .bk-ctl::after{content:"tap a page to turn it";font-family:var(--hand,"Caveat",cursive);font-size:19px;color:var(--ink-3)}
+ /* product page tags: check and words line up */
+ .pdp-hero .pills span,.pdp-hero .pills span:nth-child(n){display:flex!important;align-items:center;gap:8px;padding:10px 10px!important;min-height:44px;box-sizing:border-box;font-size:10px!important}
+ .pdp-hero .pills span::before{position:static!important;margin:0!important;flex:none}
+ /* our story */
+ .story-hero .sh-card h1 em{display:block}
+ .athome .athome-grid .founder.note .paper::before{display:none!important;background:none!important}
+ .athome-grid .ahrow .p4{order:1!important}.athome-grid .ahrow .p1{order:2!important}.athome-grid .ahrow .p3{order:3!important}.athome-grid .ahrow .p2{order:4!important}
+ /* calendar: words first, photo after */
+ .daycard .dc-pic{order:2!important;margin-top:26px}
+ .daycard .dc-body{order:1!important}
+ .sendnote-row.cal{display:block!important;text-align:center;margin-top:26px!important}
+ .sendnote-row.cal .sendjar{display:inline-flex!important;margin-top:10px!important}
+}
+</style>
 <!-- ==== CLAUDE COMMENTS WIDGET (connected to prancer-website-devs) ==== -->
 <script>
 /* ============================================================
@@ -4984,7 +5060,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------- CONFIG ------------------- */
   var FIREBASE_URL = 'https://prancer-website-devs-default-rtdb.firebaseio.com';
-  var PAGE_ID = 'postmark-pantry-mobile-v1';
+  var PAGE_ID = 'postmark-pantry-mobile-v2';
 
   /* ---------------------------------------------- */
 
