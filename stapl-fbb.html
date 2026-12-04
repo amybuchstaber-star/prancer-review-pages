@@ -2981,7 +2981,7 @@ br.nx-dk{display:inline}
 .nx-deco .d2{width:34%;height:34%}
 .hero-can-stage::after{display:none}
 .pdp-stage::after{display:none}
-body:not(.show-p2) .nx-formfacts{display:none}
+.nx-formfacts{display:flex;justify-content:center}.facts .row>b{white-space:nowrap;flex:0 0 auto}
 @media(min-width:821px){.hero-can-stage .nx-deco .d1,.hero-can-stage .nx-deco .d2{display:none}}
 @media(max-width:900px){
  .pcards.nx-prail{display:flex!important;gap:.9rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-left:-1.25rem;margin-right:-1.25rem;padding:6px 1.25rem 16px;scroll-padding-left:1.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
@@ -3021,7 +3021,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
 <script id="r10-nut">
 /* r10 · LABEL NUMBERS. Type the final numbers here (grams, numbers only) and every holding place on the site fills in.
    fiber = total fiber per scoop. Leave a value empty to keep its holding place showing. */
-window.STAPL_NUTRITION={fiber:'',psyllium:'',solnul:'',acacia:''};
+window.STAPL_NUTRITION={fiber:'8',psyllium:'5',solnul:'3.5',acacia:'3.5'};
 document.addEventListener('DOMContentLoaded',function(){var N=window.STAPL_NUTRITION||{},f=parseFloat(N.fiber),v={fiber:N.fiber,psyllium:N.psyllium,solnul:N.solnul,acacia:N.acacia};
 if(f>0)v['gap-pct']=String(Math.round(Math.min(f/11.7,1)*100));
 document.querySelectorAll('[data-nut]').forEach(function(e){var x=v[e.getAttribute('data-nut')];if(x){e.textContent=x;e.classList.remove('hold');}});
@@ -3419,7 +3419,7 @@ if(f>0)document.querySelectorAll('[data-nut-w]').forEach(function(e){e.style.set
         <ul class="nx-lab">
           <li class="rev"><i>01</i><div><b>Three distinct fibers</b><span>Psyllium husk, Solnul® resistant potato starch, and acacia fiber working together.</span></div></li>
           <li class="rev rev-d1"><i>02</i><div><b>Natural raspberry flavor</b><span>Crisp, tart, and light in cold water.</span></div></li>
-          <li class="rev rev-d1 p2" data-p2="Sweeteners + citric acid (final Supplement Facts panel)"><i>+</i><div><b>Sweetened with stevia leaf extract and monk fruit</b></div></li>
+          <li class="rev rev-d1"><i>+</i><div><b>Sweetened with stevia leaf extract and monk fruit</b></div></li>
           <li class="rev rev-d2"><i>03</i><div><b>Zero proprietary blends</b><span>Full transparency so you know the exact amounts you're taking.</span></div></li>
           <li class="rev rev-d3"><i>04</i><div><b>30 daily scoops</b><span>A full month of steady habits in every canister.</span></div></li>
           <li class="rev rev-d3 p2" data-p2="Lab results posted (after first-lot testing)"><i>+</i><div><b>Lab results posted here</b><span>From the first production lot.</span></div></li>
@@ -3437,17 +3437,20 @@ if(f>0)document.querySelectorAll('[data-nut-w]').forEach(function(e){e.style.set
         </div>
       </div></div>
     </div>
-    <div class="rev rev-d1 p2" data-p2="Supplement Facts panel + fiber grams (after lab assay + final panel)" style="display:flex;justify-content:center">
+    <div class="rev rev-d1" style="display:flex;justify-content:center">
           <div class="facts">
             <h3>Supplement Facts</h3>
-            <div class="row"><span>Serving size</span><b>1 scoop</b></div>
+            <div class="row"><span>Serving size</span><b>1 scoop (13.5 g)</b></div>
             <div class="row thick"><span>Servings per container</span><b>30</b></div>
-            <div class="row"><span>Calories</span><b></b></div>
-            <div class="row"><span>Total carbohydrate</span><b></b></div>
-            <div class="row"><span>&nbsp;&nbsp;Dietary fiber</span><b>Xg</b></div>
-            <div class="row"><span>&nbsp;&nbsp;Total sugars</span><b></b></div>
-            <div class="row thick"><span>Sodium</span><b></b></div>
-            <small>Placeholder panel. The final Supplement Facts and ingredient list replace this when they arrive from the manufacturer.</small>
+            <div class="row"><span></span><b style="font-size:.72rem">Amount per serving · % Daily Value</b></div>
+            <div class="row"><span><b>Calories</b></span><b>10</b></div>
+            <div class="row"><span><b>Total carbohydrate</b></span><b>12 g · 4%*</b></div>
+            <div class="row thick"><span>&nbsp;&nbsp;Dietary fiber</span><b>8 g · 29%*</b></div>
+            <div class="row"><span><b>Psyllium husk</b> (<i>Plantago ovata</i>) (seed husk)</span><b>5 g †</b></div>
+            <div class="row"><span><b>Solnul® resistant potato starch</b> (<i>Solanum tuberosum</i>) (tuber)</span><b>3.5 g †</b></div>
+            <div class="row thick"><span><b>Acacia fiber</b> (<i>Acacia senegal</i>) (gum)</span><b>3.5 g †</b></div>
+            <small>* Percent Daily Values are based on a 2,000 calorie diet.<br>† Daily Value not established.</small>
+            <small><b>Other ingredients:</b> Citric Acid, Malic Acid, Natural Raspberry Flavor, Beet Root Juice Powder (color), Stevia Leaf Extract (Rebaudioside A), Silicon Dioxide, Monk Fruit Extract.</small>
           </div>
         </div>
   </div>
@@ -3659,10 +3662,10 @@ if(f>0)document.querySelectorAll('[data-nut-w]').forEach(function(e){e.style.set
         <div>
           <details open=""><summary>What exactly is Daily Performance Fiber? <span class="pm">+</span></summary><p>It’s our daily fiber supplement: three complementary fibers in a single scoop with a crisp, natural raspberry flavor. Mix it in water once a day to support regularity, your gut microbiome, and everyday fullness.</p></details>
           <details><summary>Which fibers do you use, and why three? <span class="pm">+</span></summary><p>We picked three fibers that each do a different job: <b>psyllium husk</b>, <b>Solnul® resistant potato starch</b>, and <b>acacia fiber</b>. Pairing a gel-forming soluble fiber with two gentle prebiotics supports both steady regularity and beneficial gut bacteria. Every ingredient is named on the canister with its exact amount, with zero proprietary blends.</p></details>
-<details><summary>How much fiber is in a scoop? <span class="pm">+</span></summary><p>One scoop has <span class="nut hold" data-nut="fiber">[X]</span> grams of fiber: <span class="nut hold" data-nut="psyllium">[X]</span> g psyllium husk, <span class="nut hold" data-nut="solnul">[X]</span> g Solnul® resistant potato starch, and <span class="nut hold" data-nut="acacia">[X]</span> g acacia fiber. That covers <span class="nut hold" data-nut="gap-pct">[X]</span>% of the average 11.7 g daily gap. Every amount is printed on the label.</p></details>
+<details><summary>How much fiber is in a scoop? <span class="pm">+</span></summary><p>One scoop has <span class="nut hold" data-nut="fiber">[X]</span> grams of dietary fiber. It comes from <span class="nut hold" data-nut="psyllium">[X]</span> g psyllium husk, <span class="nut hold" data-nut="solnul">[X]</span> g Solnul® resistant potato starch, and <span class="nut hold" data-nut="acacia">[X]</span> g acacia fiber. That covers <span class="nut hold" data-nut="gap-pct">[X]</span>% of the average 11.7 g daily gap. Every amount is printed on the label.</p></details>
           <details><summary>How does it taste? <span class="pm">+</span></summary><p>Bright, tart raspberry that mixes light and clean in cold water. No grit, no heavy aftertaste. We’re starting with Raspberry, and our Founders will vote on Flavor #2 right after launch.</p></details>
-          <details><summary>What is it flavored with? <span class="pm">+</span></summary><p>Natural flavors give it its tart raspberry taste. You'll always see the complete ingredient list clearly printed on the canister.</p></details>
-          <details class="p2" data-p2="Sweeteners + citric acid (final Supplement Facts panel)"><summary>What is it flavored and sweetened with? <span class="pm">+</span></summary><p>Natural flavors, sweetened with stevia leaf extract and monk fruit extract. No sugar alcohols or sucralose.</p></details>
+          
+          <details><summary>What is it flavored and sweetened with? <span class="pm">+</span></summary><p>Natural raspberry flavor, sweetened with stevia leaf extract and monk fruit extract. No sugar alcohols or sucralose. The color comes from beet root juice powder. The complete ingredient list is printed on the canister.</p></details>
 <details class="p2" data-p2="FAQ: is it lab-tested (after first-lot testing)"><summary>Is it lab-tested? <span class="pm">+</span></summary><p>The first production lot is being lab-tested, and the results will be posted on the product page.</p></details>
           <details><summary>Is it vegan, gluten-free, and dairy-free? <span class="pm">+</span></summary><p>We’re publishing our final verified allergen and dietary certifications alongside the production Supplement Facts panel right before shipping.</p></details>
           <details><summary>Why are you only selling one product? <span class="pm">+</span></summary><p>Because STÄPL is built around the basics. We wanted to start with the #1 nutritional gap in active diets and earn a permanent spot on your counter before making anything else.</p></details>
@@ -3786,7 +3789,7 @@ if(f>0)document.querySelectorAll('[data-nut-w]').forEach(function(e){e.style.set
         </div>
       </div>
           <div class="acc">
-            <details open=""><summary>What's inside <span class="pm">+</span></summary><p>Three complementary fibers: psyllium husk, Solnul® resistant potato starch, and acacia fiber, finished with natural raspberry flavor<span class="p2" data-p2="Sweeteners + citric acid (final Supplement Facts panel)">, stevia leaf extract, monk fruit extract and citric acid</span>. Zero proprietary blends. 30 servings per canister, scoop included.</p></details>
+            <details open=""><summary>What's inside <span class="pm">+</span></summary><p>Three complementary fibers: psyllium husk, Solnul® resistant potato starch, and acacia fiber, finished with natural raspberry flavor, citric acid, malic acid, beet root juice powder (color), stevia leaf extract, silicon dioxide, and monk fruit extract. Zero proprietary blends. 30 servings per canister, scoop included.</p></details>
             <details><summary>How to use <span class="pm">+</span></summary><p>Shake or stir one level scoop into 8 to 12 oz of cold water once a day, or mix it into plain Greek yogurt. New to daily fiber? Start with half a scoop for week one and drink plenty of water while your gut adjusts.</p></details>
             <details><summary>Shipping + guarantee <span class="pm">+</span></summary><p>Subscriptions and one-time orders of $80+ always ship free (otherwise $5.95 flat). Covered by our <b>30-Day First-Canister Guarantee</b>: if it’s not earning its spot in your routine, let us know within 30 days for a full product refund, no return shipping required. See <a class="more-link" style="margin:0" href="#shipping">Shipping</a> and <a class="more-link" style="margin:0" href="#refund-policy">Refund</a> policies.</p></details>
             <details><summary>Subscription details <span class="pm">+</span></summary><p>Lock in $50.99/canister (15% off the $59.99 single canister price) + free US shipping every 30, 60, or 90 days. Renews automatically, with a reminder email sent 3 days prior so you can skip, reschedule, or cancel anytime before processing. Full details in our <a class="more-link" style="margin:0" href="#subscription-policy">Subscription Policy</a>.</p></details>
@@ -3830,23 +3833,27 @@ if(f>0)document.querySelectorAll('[data-nut-w]').forEach(function(e){e.style.set
           <div class="frame aq ph l"><img data-fl src="assets/staple-home/fiber-psyllium.jpg" alt="Psyllium husk with a drop of water" loading="lazy"></div>
           <div class="fcard" role="group" aria-label="Ingredients, one at a time">
             <div class="fhd"><span>The formula</span><span data-fc>01 / 04</span></div>
-            <button type="button" class="fbody" data-fn aria-label="Next ingredient"><div class="fs" data-l="assets/staple-home/fiber-psyllium.jpg" data-la="Psyllium husk with a drop of water" data-r="assets/staple-home/stapl-kitchen.jpg" data-ra="STÄPL on a kitchen counter with a glass of water and raspberries"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><p>Soluble, gel-forming seed husk fiber that holds water and keeps daily digestion right on schedule.</p></div><div class="fs" data-l="assets/staple-home/fiber-starch.jpg" data-la="A potato beside a mound of potato starch" data-r="assets/staple-home/ritual-scoop.jpg" data-ra="A scoop of fiber powder"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><p>Raw prebiotic starch that clears the stomach intact to nourish beneficial bacteria in the colon.</p></div><div class="fs" data-l="assets/staple-home/fiber-acacia.jpg" data-la="Acacia gum beside an acacia twig" data-r="assets/staple-home/stapl-gym.jpg" data-ra="STÄPL on a gym bench beside a towel"><span class="nx-tag">Fiber 03</span><h3>Acacia</h3><p>Slow-fermenting prebiotic tree sap fiber that supports gut comfort and helps every scoop mix smooth.</p></div><div class="fs" data-l="assets/staple-home/raspberry-bright.jpg" data-la="Fresh raspberries" data-r="assets/staple-home/ritual-done.jpg" data-ra="A finished glass of raspberry fiber drink"><span class="nx-tag">Flavor</span><h3>Natural flavors</h3><p>Gives Daily its crisp, tart raspberry profile without synthetic dye or syrupy junk.</p></div><div class="fs p2" data-p2="Sweeteners + citric acid (final Supplement Facts panel)" data-l="assets/staple-home/raspberry-bright.jpg" data-la="Fresh raspberries" data-r="assets/staple-home/ritual-mix.jpg" data-ra="Fiber mixing into water"><span class="nx-tag">Sweetener</span><h3>Stevia leaf + monk fruit</h3><p>The sweeteners. No sugar alcohols or sucralose.</p></div><div class="fs p2" data-p2="Sweeteners + citric acid (final Supplement Facts panel)" data-l="assets/staple-home/raspberry-bright.jpg" data-la="Fresh raspberries" data-r="assets/staple-home/stapl-kitchen.jpg" data-ra="STÄPL on a kitchen counter"><span class="nx-tag">Tartness</span><h3>Citric acid</h3><p>For tartness.</p></div></button>
+            <button type="button" class="fbody" data-fn aria-label="Next ingredient"><div class="fs" data-l="assets/staple-home/fiber-psyllium.jpg" data-la="Psyllium husk with a drop of water" data-r="assets/staple-home/stapl-kitchen.jpg" data-ra="STÄPL on a kitchen counter with a glass of water and raspberries"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><p>Soluble, gel-forming seed husk fiber that holds water and keeps daily digestion right on schedule.</p></div><div class="fs" data-l="assets/staple-home/fiber-starch.jpg" data-la="A potato beside a mound of potato starch" data-r="assets/staple-home/ritual-scoop.jpg" data-ra="A scoop of fiber powder"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><p>Raw prebiotic starch that clears the stomach intact to nourish beneficial bacteria in the colon.</p></div><div class="fs" data-l="assets/staple-home/fiber-acacia.jpg" data-la="Acacia gum beside an acacia twig" data-r="assets/staple-home/stapl-gym.jpg" data-ra="STÄPL on a gym bench beside a towel"><span class="nx-tag">Fiber 03</span><h3>Acacia</h3><p>Slow-fermenting prebiotic tree sap fiber that supports gut comfort and helps every scoop mix smooth.</p></div><div class="fs" data-l="assets/staple-home/raspberry-bright.jpg" data-la="Fresh raspberries" data-r="assets/staple-home/ritual-done.jpg" data-ra="A finished glass of raspberry fiber drink"><span class="nx-tag">Flavor</span><h3>Natural flavors</h3><p>Gives Daily its crisp, tart raspberry profile without synthetic dye or syrupy junk.</p></div><div class="fs" data-l="assets/staple-home/raspberry-bright.jpg" data-la="Fresh raspberries" data-r="assets/staple-home/ritual-mix.jpg" data-ra="Fiber mixing into water"><span class="nx-tag">Sweetener</span><h3>Stevia leaf + monk fruit</h3><p>The sweeteners. No sugar alcohols or sucralose.</p></div><div class="fs" data-l="assets/staple-home/raspberry-bright.jpg" data-la="Fresh raspberries" data-r="assets/staple-home/stapl-kitchen.jpg" data-ra="STÄPL on a kitchen counter"><span class="nx-tag">Tartness</span><h3>Citric + malic acid</h3><p>For tartness.</p></div></button>
             <div class="fnav"><button type="button" data-fp aria-label="Previous ingredient">◂</button><span data-fd class="fdots"></span><button type="button" data-fn aria-label="Next ingredient">▸</button></div>
             <p class="ftap">Tap the card to see the next ingredient</p>
-            <p class="ingr-note p2" data-p2="Full ingredient list (after the formula is final)">Full ingredient list: posted here once the formula is final.</p>
+            <p class="ingr-note">Other ingredients: Citric Acid, Malic Acid, Natural Raspberry Flavor, Beet Root Juice Powder (color), Stevia Leaf Extract (Rebaudioside A), Silicon Dioxide, Monk Fruit Extract.</p>
           </div>
           <div class="frame cl ph r"><img data-fr src="assets/staple-home/stapl-kitchen.jpg" alt="STÄPL on a kitchen counter with a glass of water and raspberries" loading="lazy"></div>
         </div>
-        <div class="nx-formfacts"><div class="rev rev-d1 p2" data-p2="Supplement Facts panel + fiber grams (after lab assay + final panel)" style="display:flex;flex-direction:column;align-items:center;gap:1.4rem">
+        <div class="nx-formfacts"><div class="rev rev-d1" style="display:flex;flex-direction:column;align-items:center;gap:1.4rem">
           <div class="facts">
             <h3>Supplement Facts</h3>
-            <div class="row"><span>Serving size</span><b>1 scoop</b></div>
+            <div class="row"><span>Serving size</span><b>1 scoop (13.5 g)</b></div>
             <div class="row thick"><span>Servings per container</span><b>30</b></div>
-            <div class="row"><span>Calories</span><b></b></div>
-            <div class="row"><span>Total carbohydrate</span><b></b></div>
-            <div class="row"><span>&nbsp;&nbsp;Dietary fiber</span><b>Xg</b></div>
-            <div class="row thick"><span>&nbsp;&nbsp;Total sugars</span><b></b></div>
-            <small>Placeholder panel. The final Supplement Facts, ingredients and allergen statement replace this when they arrive from the manufacturer.</small>
+            <div class="row"><span></span><b style="font-size:.72rem">Amount per serving · % Daily Value</b></div>
+            <div class="row"><span><b>Calories</b></span><b>10</b></div>
+            <div class="row"><span><b>Total carbohydrate</b></span><b>12 g · 4%*</b></div>
+            <div class="row thick"><span>&nbsp;&nbsp;Dietary fiber</span><b>8 g · 29%*</b></div>
+            <div class="row"><span><b>Psyllium husk</b> (<i>Plantago ovata</i>) (seed husk)</span><b>5 g †</b></div>
+            <div class="row"><span><b>Solnul® resistant potato starch</b> (<i>Solanum tuberosum</i>) (tuber)</span><b>3.5 g †</b></div>
+            <div class="row thick"><span><b>Acacia fiber</b> (<i>Acacia senegal</i>) (gum)</span><b>3.5 g †</b></div>
+            <small>* Percent Daily Values are based on a 2,000 calorie diet.<br>† Daily Value not established.</small>
+            <small><b>Other ingredients:</b> Citric Acid, Malic Acid, Natural Raspberry Flavor, Beet Root Juice Powder (color), Stevia Leaf Extract (Rebaudioside A), Silicon Dioxide, Monk Fruit Extract.</small>
           </div>
         </div></div>
     </div>
