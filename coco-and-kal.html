@@ -853,6 +853,214 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
   /* events: bigger market-day photos */
   .photo-marquee img { height: 250px; }
 }
+
+/* ═══════ v17 — product-ready shop: categories, product pages, bag ═══════ */
+
+/* ---------- header bag button ---------- */
+.nav-bag {
+  position: relative; flex-shrink: 0;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 2px solid var(--navy); background: transparent; color: var(--navy);
+  display: grid; place-items: center; cursor: pointer;
+  transition: transform .35s var(--wiggle), background .25s;
+}
+.nav-bag:hover { transform: rotate(-6deg) scale(1.08); background: var(--sage); }
+.nav-bag svg { width: 22px; height: 22px; }
+.nav-bag .count {
+  position: absolute; top: -6px; right: -6px;
+  min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px;
+  background: var(--pink); color: var(--navy); border: 2px solid var(--cream);
+  font-family: var(--caps-bold); font-size: .68rem; letter-spacing: 0; line-height: 18px; text-align: center;
+}
+.nav-bag .count[hidden] { display: none; }
+.nav-bag.bump { animation: bagbump .5s var(--wiggle); }
+@keyframes bagbump { 40% { transform: scale(1.25) rotate(-8deg); } }
+.nav-links { margin-left: auto; }
+@media (max-width: 820px) {
+  .nav-bag { order: 2; margin-left: auto; }
+  .burger { order: 3; }
+}
+
+/* ---------- home: four category cards ---------- */
+@media (min-width: 901px) {
+  .make-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
+  .make-card h3 { font-size: 1.75rem; }
+  .make-card .go { letter-spacing: .14em; font-size: .7rem; }
+}
+.make-card img { aspect-ratio: 4/4.4; }
+
+/* ---------- shop / category landing ---------- */
+.shop-hero .lead { min-height: 3.4em; }
+.shop-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.shop-grid.few { grid-template-columns: repeat(auto-fit, minmax(230px, 290px)); justify-content: center; }
+.product-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; }
+.product-card img { aspect-ratio: 4/5; }
+.product-card h3 { font-size: .8rem; letter-spacing: .12em; line-height: 1.45; }
+.product-card .note {
+  font-family: var(--script-slant); letter-spacing: 0; font-size: 1.12rem; color: var(--dusty);
+  min-height: 0; margin-top: .25rem;
+}
+.product-card .row { margin-top: auto; padding-top: .7rem; }
+.product-card .tag-flag, .pdp-flag {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  background: var(--sage); color: var(--navy);
+  font-family: var(--caps-bold); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase;
+  padding: .35rem .8rem; border-radius: 999px; transform: rotate(-2deg);
+}
+.pdp-flag { top: 26px; left: 26px; font-size: .7rem; }
+.pdp-flag:empty { display: none; }
+.card-dots { display: flex; gap: .4rem; margin-top: .5rem; }
+.dot {
+  display: inline-block; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--white); box-shadow: 0 0 0 1.5px var(--dusty);
+}
+.dot img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; border-radius: 0; }
+.shop-empty { text-align: center; padding: 2.5rem 1rem; font-family: var(--script-slant); letter-spacing: 0; font-size: 1.4rem; color: var(--dusty); }
+
+/* ---------- product page ---------- */
+.pdp-main { position: relative; }
+.pdp-main img { aspect-ratio: 4/5; }
+.pdp-thumb { width: 76px; height: 92px; }
+.pdp-title {
+  font-family: var(--script); letter-spacing: 0;
+  font-size: clamp(2rem, 3.5vw, 2.85rem); line-height: 1.12; margin: .7rem 0 .35rem;
+}
+.pdp-title.long { font-size: clamp(1.75rem, 2.9vw, 2.35rem); line-height: 1.18; }
+.pdp-price-row { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .7rem; }
+.pdp-price { margin-bottom: 0; }
+.pdp-note { font-size: .98rem; margin-bottom: 1.3rem; max-width: 52ch; }
+
+/* option pills with a color / metal dot */
+.opt-pill.swatch { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1.1rem .45rem .55rem; }
+.opt-pill.swatch .dot { width: 26px; height: 26px; }
+.opt-pill.swatch.active .dot { border-color: var(--navy); box-shadow: 0 0 0 1.5px var(--cream); }
+
+.pdp-stock { margin: .9rem 0 1rem; }
+.pdp-stock:empty { display: none; }
+.pdp-buy-row { display: flex; gap: .8rem; align-items: stretch; }
+.pdp-buy-row .pdp-add { flex: 1; }
+.qty {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  border: 2px solid var(--navy); border-radius: 999px; background: var(--white);
+}
+.qty[hidden] { display: none; }
+.qty button {
+  width: 42px; height: 100%; min-height: 44px; border: none; background: none; cursor: pointer;
+  font-family: var(--caps-bold); font-size: 1.15rem; color: var(--navy);
+}
+.qty button:disabled { opacity: .3; cursor: not-allowed; }
+.qty .n { min-width: 1.6em; text-align: center; font-family: var(--caps-bold); font-size: .95rem; letter-spacing: 0; }
+
+.pdp-details { margin-top: 1.7rem; }
+.pdp-details h4, .pdp-specs dt {
+  font-family: var(--caps-bold); font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: var(--dusty);
+}
+.pdp-details h4 { margin-bottom: .6rem; }
+.pdp-bullets { list-style: none; display: grid; gap: .45rem; }
+.pdp-bullets li { position: relative; padding-left: 1.6rem; font-size: .95rem; }
+.pdp-bullets li::before { content: "★"; position: absolute; left: 0; top: .05em; color: var(--pink); font-size: .9em; }
+.pdp-bullets li b { font-family: var(--caps-bold); font-weight: normal; letter-spacing: .1em; }
+.pdp-accordions { margin-top: 1.5rem; }
+.acc a { color: var(--dusty); }
+
+.pdp-closed { display: none; }
+
+@media (max-width: 900px) {
+  .pdp-title { font-size: clamp(1.9rem, 7.4vw, 2.5rem); }
+  .pdp-title.long { font-size: clamp(1.6rem, 6.2vw, 2.1rem); }
+  .pdp-flag { top: 22px; left: 22px; }
+}
+
+/* ---------- bag drawer ---------- */
+.bag-scrim {
+  position: fixed; inset: 0; z-index: 1400; background: rgba(42, 55, 85, .5);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.bag-scrim.open { opacity: 1; pointer-events: auto; }
+.bag {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1450;
+  width: min(430px, 100vw); background: var(--cream);
+  display: flex; flex-direction: column;
+  transform: translateX(105%); visibility: hidden;
+  transition: transform .45s cubic-bezier(.2, .9, .3, 1), visibility 0s .45s;
+}
+.bag.open { transform: none; visibility: visible; transition-delay: 0s; box-shadow: -18px 0 40px rgba(42, 55, 85, .18); }
+.bag-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 1.4rem; border-bottom: 2px dashed var(--dusty-soft);
+}
+.bag-head h2 { font-family: var(--script); font-size: 2.1rem; }
+.bag-close {
+  width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--navy); background: var(--white);
+  font-size: 1.1rem; cursor: pointer; color: var(--navy); transition: transform .35s var(--wiggle), background .25s;
+}
+.bag-close:hover { transform: rotate(90deg); background: var(--pink); }
+.bag-items { flex: 1; overflow-y: auto; padding: .4rem 1.4rem; }
+.bag-line { display: grid; grid-template-columns: 76px 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 2px dashed var(--dusty-soft); }
+.bag-line img { width: 76px; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; background: var(--white); box-shadow: var(--shadow-sm); }
+.bag-line .nm { font-family: var(--caps-bold); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.45; }
+.bag-line .vr { font-family: var(--script-slant); letter-spacing: 0; font-size: 1.1rem; color: var(--dusty); }
+.bag-line .ctl { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .5rem; }
+.bag-line .qty button { min-height: 34px; width: 34px; }
+.bag-line .pr { font-family: var(--script-slant); letter-spacing: 0; font-size: 1.35rem; color: var(--navy); }
+.bag-line .rm {
+  background: none; border: none; cursor: pointer; padding: 0; margin-top: .35rem;
+  font-family: var(--caps-bold); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dusty); text-decoration: underline; text-underline-offset: 3px;
+}
+.bag-empty { text-align: center; padding: 3rem 1rem; }
+.bag-empty img { width: 84px; margin: 0 auto 1rem; }
+.bag-empty p { font-family: var(--script-slant); letter-spacing: 0; font-size: 1.45rem; color: var(--dusty); margin-bottom: 1.4rem; }
+.bag-foot { padding: 1.2rem 1.4rem 1.5rem; border-top: 2px dashed var(--dusty-soft); background: var(--white); }
+.bag-foot[hidden] { display: none; }
+.bag-sub { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--caps-bold); letter-spacing: .2em; text-transform: uppercase; font-size: .82rem; }
+.bag-sub .amt { font-family: var(--script-slant); letter-spacing: 0; font-size: 1.8rem; text-transform: none; }
+.bag-foot small { display: block; font-size: .8rem; color: #5a6785; margin: .2rem 0 1rem; }
+.bag-foot .btn { width: 100%; text-align: center; }
+.bag-keep {
+  display: block; width: 100%; margin-top: .8rem; background: none; border: none; cursor: pointer;
+  font-family: var(--caps-bold); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--dusty);
+}
+
+/* ---------- between drops (shop closed) ---------- */
+.drop-panel { display: none; }
+.drop-card {
+  max-width: 640px; margin: 0 auto; text-align: center;
+  background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: clamp(2rem, 5vw, 3.2rem); position: relative;
+  border: 2px dashed var(--dusty-soft);
+}
+.drop-card .h-mid { margin-top: 1rem; }
+.drop-card .bob { width: 70px; margin: 0 auto .4rem; }
+.drop-form { display: flex; margin: 1.6rem auto 0; max-width: 420px; border: 2px solid var(--navy); border-radius: 999px; overflow: hidden; background: var(--white); }
+.drop-form input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; padding: .9rem 1.2rem; font-family: var(--caps); letter-spacing: .06em; font-size: .95rem; color: var(--navy); }
+.drop-form button { background: var(--navy); color: var(--cream); border: none; cursor: pointer; padding: 0 1.4rem; font-family: var(--caps-bold); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; transition: background .25s, color .25s; }
+.drop-form button:hover { background: var(--pink); color: var(--navy); }
+body.shop-closed .drop-panel { display: block; }
+body.shop-closed .shop-open-only { display: none !important; }
+
+/* preview-only switch (not part of the real site) */
+.preview-switch {
+  position: fixed; left: 14px; bottom: 14px; z-index: 1300;
+  display: flex; align-items: center; gap: .6rem;
+  background: var(--white); border: 2px solid var(--navy); border-radius: 999px;
+  padding: .35rem .5rem .35rem 1rem; box-shadow: var(--shadow);
+  font-family: var(--caps-bold); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+}
+.preview-switch button {
+  border: none; border-radius: 999px; cursor: pointer; padding: .45rem .9rem;
+  background: var(--sage); color: var(--navy);
+  font-family: var(--caps-bold); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+}
+body.shop-closed .preview-switch button { background: var(--pink); }
+@media (max-width: 640px) { .preview-switch span { display: none; } .preview-switch { padding: .3rem; } .drop-form button { padding: 0 1rem; } .drop-form input { padding-inline: 1rem; } }
+
+/* preview only: keep the comment buttons off the checkout button */
+.bag-foot { padding-bottom: 4.6rem; }
+
+.filter-btn { text-decoration: none; display: inline-block; }
 </style>
 </head>
 <body data-page="preview">
@@ -868,6 +1076,10 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
         <li><a class="ig-link" href="https://www.instagram.com/cocoandkal/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a class="nav-cta" href="shop.html">Shop ★</a></li>
       </ul>
+      <button class="nav-bag" type="button" aria-label="Open your bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="count" hidden>0</span>
+      </button>
     </nav>
   </header>
 <main class="pageview" data-view="home">
@@ -922,7 +1134,7 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
   </section>
 
   <!-- ══════════ FEATURED — horizontal drag gallery ══════════ -->
-  <section style="background: var(--dusty-soft); position:relative;" class="reveal">
+  <section style="background: var(--dusty-soft); position:relative;" class="reveal shop-open-only">
     <div class="scallop" style="--sc-color: var(--cream);"></div>
     <div class="center" style="padding-top:3.5rem;">
       <span class="kicker">shop favorites</span>
@@ -971,10 +1183,9 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
 </main>
 <main class="pageview" data-view="shop" hidden>
 
-
-  <section class="page-hero texture-stripes" style="padding-bottom: 2.5rem;">
-    <span class="kicker">handmade & one of a kind</span>
-    <h1 class="h-script">shop the collection</h1>
+  <section class="page-hero texture-stripes shop-hero" style="padding-bottom: 2.5rem;">
+    <span class="kicker" id="shop-kicker"></span>
+    <h1 class="h-script" id="shop-title"></h1>
     <p class="lead" id="shop-intro"></p>
   </section>
 
@@ -982,12 +1193,25 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
 
   <section class="section" style="padding-top:2.5rem;">
     <div class="wrap">
-      <div class="filter-row" id="filter-row"></div>
-      <div class="shop-grid" id="shop-grid"></div>
+      <div class="shop-open-only">
+        <div class="filter-row" id="filter-row"></div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+      <div class="drop-panel">
+        <div class="drop-card">
+          <img class="bob" src="assets/coco-and-kal/ce3fcc21dd.png" alt="">
+          <span class="kicker">between drops</span>
+          <h2 class="h-mid">the shop is resting</h2>
+          <p class="lead">We open the shop for small-batch drops. Leave your email and you'll be the first to know when the next one goes live.</p>
+          <form class="drop-form">
+            <input type="email" placeholder="your email" required aria-label="Email">
+            <button type="submit">Tell me ★</button>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
-  
 </main>
 <main class="pageview" data-view="about" hidden>
 
@@ -1101,32 +1325,52 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
 </main>
 <main class="pageview" data-view="product" hidden>
 
-
-  <section class="section texture-stripes" style="padding-top: 2rem; padding-bottom: 3rem;">
+  <section class="section texture-stripes shop-open-only" style="padding-top: 2rem; padding-bottom: 3rem;">
     <div class="floaty slow" style="top:10%; right:3%; width:56px;"><img src="assets/coco-and-kal/f723ec3873.png" alt=""></div>
     <div class="floaty" style="bottom:14%; left:2.5%; width:48px;"><img src="assets/coco-and-kal/7766059cae.png" alt=""></div>
     <div class="wrap">
       <nav class="breadcrumb" id="pdp-crumb" aria-label="Breadcrumb"></nav>
       <div class="pdp-grid">
         <div class="pdp-gallery">
-          <figure class="pdp-main polaroid-frame"><img id="pdp-img" src="" alt=""></figure>
+          <figure class="pdp-main polaroid-frame"><span class="pdp-flag" id="pdp-flag"></span><img id="pdp-img" src="" alt=""></figure>
           <div class="pdp-thumbs" id="pdp-thumbs"></div>
         </div>
         <div class="pdp-buy">
           <span class="kicker" id="pdp-cat"></span>
           <h1 class="pdp-title" id="pdp-title"></h1>
-          <div class="pdp-price" id="pdp-price"></div>
+          <div class="pdp-price-row"><span class="pdp-price" id="pdp-price"></span></div>
           <p class="pdp-note" id="pdp-note"></p>
           <div id="pdp-options"></div>
           <p class="pdp-stock" id="pdp-stock"></p>
-          <button class="btn pdp-add" id="pdp-add" type="button">Add to bag</button>
+          <div class="pdp-buy-row">
+            <div class="qty" id="pdp-qty"><button type="button" aria-label="One less">−</button><span class="n">1</span><button type="button" aria-label="One more">+</button></div>
+            <button class="btn pdp-add" id="pdp-add" type="button">Add to bag</button>
+          </div>
+          <div class="pdp-details" id="pdp-details"></div>
           <div class="pdp-accordions" id="pdp-accordions"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="background: var(--sage-soft); position: relative; padding-bottom: 2.5rem;">
+  <section class="section texture-stripes drop-panel">
+    <div class="wrap">
+      <div>
+        <div class="drop-card">
+          <img class="bob" src="assets/coco-and-kal/ce3fcc21dd.png" alt="">
+          <span class="kicker">between drops</span>
+          <h2 class="h-mid">the shop is resting</h2>
+          <p class="lead">We open the shop for small-batch drops. Leave your email and you'll be the first to know when the next one goes live.</p>
+          <form class="drop-form">
+            <input type="email" placeholder="your email" required aria-label="Email">
+            <button type="submit">Tell me ★</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop-open-only" style="background: var(--sage-soft); position: relative; padding-bottom: 2.5rem;">
     <div class="scallop" style="--sc-color: var(--cream);"></div>
     <div class="center" style="padding-top: 3rem;">
       <span class="kicker">keep browsing</span>
@@ -1140,7 +1384,6 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
 
   <div class="ticker flat" aria-hidden="true"></div>
 
-  
 </main>
 
 <main class="pageview" data-view="contact" hidden>
@@ -1308,6 +1551,19 @@ h1, h2, h3 { font-weight: normal; line-height: 1.1; }
       <span>Handmade in Minnesota</span>
     </div>
   </footer>
+
+<div class="bag-scrim"></div>
+<aside class="bag" aria-label="Your bag" aria-hidden="true">
+  <div class="bag-head"><h2>your bag</h2><button class="bag-close" type="button" aria-label="Close">✕</button></div>
+  <div class="bag-items" id="bag-items"></div>
+  <div class="bag-foot" id="bag-foot" hidden>
+    <div class="bag-sub"><span>Subtotal</span><span class="amt" id="bag-total">$0</span></div>
+    <small>Shipping &amp; taxes are calculated at checkout.</small>
+    <button class="btn" id="bag-checkout" type="button">Check out ★</button>
+    <button class="bag-keep" type="button">keep browsing</button>
+  </div>
+</aside>
+<div class="preview-switch" data-preview-only><span>Preview · shop is</span><button type="button" id="preview-shop-switch">open</button></div>
 <script>
 /* ============================================================
    ★ COCO & KAL — EDIT ME! ★
@@ -1342,8 +1598,6 @@ const CONTENT = {
     instagramUrl: "https://www.instagram.com/cocoandkal/",   // the real profile link
     email: "hello@cocoandkal.com",
     footerBlurb: "",   // (removed per review — logo only)
-    // Small note shown when someone taps "Add to bag" (until Shopify checkout is live)
-    shopComingSoon: "Online checkout is coming soon! For now, come find us at our next market ♥",
   },
 
   /* ──────────────────────────────────────────────
@@ -1367,14 +1621,16 @@ const CONTENT = {
     makeTitle: "what we make",
     makeText: "Everything is handmade by us, one bead & brushstroke at a time.",
     makeCards: [
-      { title: "Jewelry",     text: "Beaded necklaces & earrings with shells and stones collected with love.", img: "assets/coco-and-kal/e0329703c0.jpg", link: "shop.html?c=Jewelry" },
-      { title: "Watercolors", text: "Original paintings & prints of gardens, cottages and lake days.",          img: "assets/coco-and-kal/f6297388ea.jpg", link: "shop.html?c=Art%20Prints" },
+      { title: "Earrings",       text: "Dainty huggie hoops, kind to sensitive ears.",              img: "assets/coco-and-kal/pdp-asymmetrical-oval-pendant-huggie-hoop-earrings-green.jpg", link: "shop.html?c=earrings" },
+      { title: "Necklaces",      text: "Beaded by hand, and every single one is one of a kind.",    img: "assets/coco-and-kal/pdp-red-heart-beaded-necklace.jpg", link: "shop.html?c=necklaces" },
+      { title: "Greeting Cards", text: "Hand-painted watercolor cards, blank inside.",              img: "assets/coco-and-kal/pdp-life-is-butter-with-you-birthday-card-1.jpg", link: "shop.html?c=greeting-cards" },
+      { title: "Art Prints",     text: "Watercolor prints of some of our favorite places.",         img: "assets/coco-and-kal/pdp-lake-harriet-sailboats-11x14-watercolor-print-1.jpg", link: "shop.html?c=art-prints" },
     ],
 
     featuredTitle: "fresh from the workbench",
     featuredText: "A few favorites — drag to browse, tap to see the whole collection.",
     // Type product names EXACTLY as they appear in the shop list below
-    featuredProducts: ["Lake Day Necklace", "Sunset Shell Necklace", "Garden Cottage Print", "Little Charms Earrings", "Sea Glass Strand", "Candy Shop Strand"],
+    featuredProducts: ["Asymmetrical Oval Pendant Huggie Hoop Earrings - Gold", "Red Heart Beaded Necklace", "\"Life is Butter With You\" Birthday Celebration 4x6 Folded Card", "Lake Harriet Sailboats 11x14 Watercolor Print", "Small Fish Huggie Hoop Earrings", "\"Glad We're Tight\" Thank You Friendship 4x6 Folded Card"],
 
     aboutTitle: "hi, we're Courtney & Kali!",
     aboutText: "Coco is the southern charm, Kal is the lake water — together we craft, host and gather. Our core value is simple: bring people together and make everyone feel at home. We are so excited you are here!",
@@ -1392,209 +1648,148 @@ const CONTENT = {
      PRODUCT PAGE — shared text on every product page
      ────────────────────────────────────────────── */
   pdp: {
-    stockNote: "Handmade by us — every piece is a little one-of-a-kind ♥",
-    // shown when a variant has a stock count — {n} becomes the number
-    stockCountNote: "{n} ready right now — we make a small batch of each for every market ♥",
-    lowStockNote: "Only {n} left before the next batch — snag it!",
-    soldOutNote: "This one's sold out for now — more coming to the next market!",
-    shippingTitle: "Pickup & shipping",
-    shippingText: "Right now, the easiest way to take something home is to visit our booth at a market (it's more fun anyway!). Online checkout and shipping are coming soon with our Shopify store.",
     detailsTitle: "The details",
+    // {n} becomes the number in stock
+    stockCountNote: "{n} ready right now ♥",
+    lowStockNote: "Only {n} left. Snag it!",
+    soldOutNote: "This one's sold out for now ♥",
+    oneOfAKindNote: "One of a kind: there's only one of these ♥",
+    oneOfAKindSoldNote: "This one found its home ♥",
+    shippingTitle: "Shipping & returns",
+    shippingText: "Every piece is handmade, so please allow 2–4 business days for us to pack up your order. Orders ship from Minnesota via USPS, and you'll get tracking by email.",
+    returnsText: "Unworn, unused items can be returned within 30 days of delivery.",
+    policyLink: "Read the full policy",
     relatedTitle: "you may also like",
   },
 
+  bag: {
+    empty: "Your bag is empty… for now!",
+    emptyButton: "Shop the collection",
+    oneOfAKind: "one of a kind",
+    checkoutPreview: "This is the preview! On the live site this button goes to secure Shopify checkout ♥",
+  },
+
+  drop: {
+    thanks: "You're on the list! We'll email you when the next drop goes live ♥",
+  },
+
   /* ──────────────────────────────────────────────
-     SHOP — your products!
+     SHOP — categories & products
      ------------------------------------------------
-     To add a product: copy one whole { ... } block,
-     paste it below the others, and change the details.
-     "category" must be one of:
-     "Jewelry", "Art Prints"
-     (or invent a new category — the filter buttons update automatically!)
-
-     ★ PRODUCT PAGES & VARIANTS ★
-     Every product automatically gets its own product page.
-     These extra lines are ALL OPTIONAL — add them to any product:
-
-       images: ["...jpg", "...jpg"],      ← photo gallery (first = main)
-       description: ["paragraph 1", "…"], ← the story under "The details"
-       options: [                          ← choices the buyer can make
-         { name: "Color",  values: ["Lake Blue", "Blush"] },
-         { name: "Length", values: ["14\"", "16\"", "18\""] },
-       ],
-       variants: [                         ← ONLY the exceptions!
-         { match: ["Lake Blue", "*"], img: "…jpg" },        ← this color shows this photo
-         { match: ["Blush", "18\""], price: "$32" },        ← this combo costs more
-         { match: ["Blush", "14\""], soldOut: true },       ← this combo is sold out
-         { match: ["Pearl", "*"], stock: 6 },               ← 6 made for this market
-       ],
-
-     "stock" is for pieces you make in small batches: the page
-     says how many are ready (and switches to "sold out" at 0).
-     Just update the numbers before/after each market!
-
-     Every combination you DON'T list simply works at the normal
-     price — so even a product with 20 variants only needs a line
-     or two here. "*" means "any choice" for that spot, and the
-     match list goes in the same order as your options.
+     On the live Shopify store these come straight from
+     Products and Collections. This list is the preview
+     copy of the same information.
      ────────────────────────────────────────────── */
-  shopIntro: "Every piece is one-of-a-kind and handmade by the two of us. See something you love? It'll be at our next market!",
+  shop: {
+    kicker: "handmade in small batches",
+    title: "shop the collection",
+  },
+  // Color dots for the color / metal pickers. Add a line for any new color name.
+  swatches: {
+    "Gold":   "linear-gradient(135deg, #f3e2a6, #c9a24a)",
+    "Silver": "linear-gradient(135deg, #f1f2f4, #a9afba)",
+    "Green": "#b5c979", "Blue": "#50659a", "Navy Blue": "#2f3f6b", "Burgundy Red": "#7d2233",
+    "Red": "#b8413d", "Pink": "#ebaba9", "White": "#ffffff", "Pearl": "#f4efe6", "Black": "#22262f",
+  },
+  shopIntro: "Every piece is handmade by the two of us, in small batches. Pick a category or browse it all!",
+
+  // One block per category = one landing page. "copy" + "bullets" show on every
+  // product page in that category, so you only ever type them once.
+  categories: [
+    { name: "Earrings",
+      kicker: "dainty & everyday",
+      title: "earrings",
+      intro: "Dainty, lightweight huggie hoops for everyday wear. Nickel free, hypoallergenic and anti-tarnish.",
+      img: "assets/coco-and-kal/pdp-asymmetrical-oval-pendant-huggie-hoop-earrings-green.jpg",
+      cardText: "Dainty huggie hoops, kind to sensitive ears.",
+      copy: "Dainty, lightweight, and effortlessly chic, our Coco & Kal Huggie Hoop Earrings are perfect for everyday wear or for dressing up your favorite outfit!",
+      bullets: ["Hypoallergenic and Nickel Free for sensitive ears", "Always made with anti-tarnish hardware"],
+      metalBullets: { "Gold": "Gold filled", "Silver": "Sterling silver plated" },
+      stockNote: "Small batch: {n} pairs ready ♥",
+    },
+    { name: "Greeting Cards",
+      kicker: "hand-painted",
+      title: "greeting cards",
+      intro: "Hand-painted watercolor cards, blank inside for your own heartfelt message. Each one is a miniature art print, ready to be shared or framed.",
+      img: "assets/coco-and-kal/pdp-life-is-butter-with-you-birthday-card-1.jpg",
+      cardText: "Hand-painted watercolor cards, blank inside.",
+      cardNote: "blank inside",
+      copy: "Bring a personal touch to any occasion with our hand-painted watercolor greeting cards. Each card is a miniature art print ready to be shared or framed!",
+      bullets: ["4x6 inches", "Blank inside for your own heartfelt message"],
+    },
+    { name: "Necklaces",
+      kicker: "one of a kind",
+      title: "necklaces",
+      intro: "Handcrafted beaded necklaces, each one completely one of a kind. When it's gone, it's gone!",
+      img: "assets/coco-and-kal/pdp-red-heart-beaded-necklace.jpg",
+      cardText: "Beaded by hand, and every single one is one of a kind.",
+      copyByMetal: {
+        "Silver": "Handcrafted and completely one-of-a-kind, this necklace features a unique arrangement of artisan beads designed for everyday wear. Built with durable stainless steel wire and secure fastenings to ensure longevity and tarnish resistance.",
+        "Gold": "Handcrafted and completely one-of-a-kind, this necklace features a unique arrangement of artisan beads designed for everyday wear. Built with durable stainless steel wire and secure gold-plated fastenings.",
+      },
+      bullets: [],
+    },
+    { name: "Art Prints",
+      kicker: "our favorite places",
+      title: "art prints",
+      intro: "Watercolor prints of some of our favorite places, lovingly brought to life on luxe felt paper.",
+      img: "assets/coco-and-kal/pdp-lake-harriet-sailboats-11x14-watercolor-print-1.jpg",
+      cardText: "Watercolor prints of our favorite places.",
+      cardNote: "on felt paper",
+      copy: "These watercolor prints capture dreamy glances of some of our absolute favorite places on earth, little windows into the beauty of God's creation! Lovingly brought to life on luxe felt paper.",
+      bullets: [],
+    },
+  ],
+
   products: [
-    { name: "Lake Day Necklace",      price: "$28", category: "Jewelry",
-      img: "assets/coco-and-kal/a1d8c735a8.jpg",
-      note: "Deep blue glass beads with a freshwater pearl." },
-
-    { name: "Sunset Shell Necklace",  price: "$32", category: "Jewelry",
-      img: "assets/coco-and-kal/e0329703c0.jpg",
-      note: "A golden shell we couldn't stop staring at.",
-      description: [
-        "One golden shell, found on one perfect evening, strung on warm amber beads. When it's gone, it's gone — that's the beauty of beach treasure.",
-      ],
-      options: [
-        { name: "Length", values: ["16\" classic", "18\" long"] },
-      ] },
-
-    { name: "Shoreline Pearl Necklace", price: "$34", category: "Jewelry",
-      img: "assets/coco-and-kal/2d67e41379.jpg",
-      note: "Pearls + a found shell, straight off the shoreline." },
-
-    { name: "Sweet Pea Shell Necklace", price: "$30", category: "Jewelry",
-      img: "assets/coco-and-kal/29bc7e44ad.jpg",
-      soldOut: true,      // ← shows the "sold out" banner on its card (delete this line when it's back!)
-      note: "Soft green beads and a white shell charm." },
-
-    { name: "Sea Glass Strand",       price: "$26", category: "Jewelry",
-      img: "assets/coco-and-kal/8295b4b3eb.jpg",
-      note: "Chunky, clear and a little bit magic." },
-
-    { name: "Candy Shop Strand",      price: "$26", category: "Jewelry",
-      img: "assets/coco-and-kal/c7b0e1d4a2.jpg",
-      note: "Every color we love, all on one string.",
-      images: [
-        "assets/coco-and-kal/c7b0e1d4a2.jpg",
-        "assets/coco-and-kal/a1d8c735a8.jpg",
-        "assets/coco-and-kal/c928082f7a.jpg",
-        "assets/coco-and-kal/499970dee0.jpg",
-      ],
-      description: [
-        "Every necklace starts as a pile of possibilities — beads collected from every trip, every shoreline, every dusty antique shop.",
-        "Pick your color story and your length, and we'll string it, knot it, and finish it with a little charm. No two are ever alike. That's the whole point.",
-      ],
-      options: [
-        { name: "Color story", values: ["Rainbow", "Lake Blue", "Sweet Pea", "Blush", "Sunshine", "Deep Navy"] },
-        { name: "Length", values: ["14\" choker", "16\" classic", "18\" long"] },
-      ],
+    { name: "Asymmetrical Oval Pendant Huggie Hoop Earrings - Gold",
+      price: "$22", category: "Earrings", metal: "Gold",
+      img: "assets/coco-and-kal/pdp-asymmetrical-oval-pendant-huggie-hoop-earrings-green.jpg",
+      options: [ { name: "Color", values: ["Green", "Blue"] } ],
       variants: [
-        { match: ["Lake Blue", "*"],  img: "assets/coco-and-kal/a1d8c735a8.jpg" },
-        { match: ["Sweet Pea", "*"],  img: "assets/coco-and-kal/29bc7e44ad.jpg" },
-        { match: ["Blush", "*"],      img: "assets/coco-and-kal/cd5c1592bc.jpg" },
-        { match: ["*", "18\" long"],  price: "$30" },
-        { match: ["Sunshine", "14\" choker"], soldOut: true },
-        { match: ["Deep Navy", "18\" long"],  soldOut: true },
+        { match: ["Green"], img: "assets/coco-and-kal/pdp-asymmetrical-oval-pendant-huggie-hoop-earrings-green.jpg", stock: 6 },
+        { match: ["Blue"],  img: "assets/coco-and-kal/pdp-asymmetrical-oval-pendant-huggie-hoop-earrings-blue.jpg",  stock: 2 },
       ] },
 
-    { name: "Wildflower Wrap Strand", price: "$29", category: "Jewelry",
-      img: "assets/coco-and-kal/5f46b549c3.jpg",
-      note: "Wrap it twice, wear it everywhere." },
-
-    { name: "Plum Pendant Necklace",  price: "$27", category: "Jewelry",
-      img: "assets/coco-and-kal/bc684974ce.jpg",
-      note: "A moody little pendant on a dainty chain." },
-
-    { name: "Harbor Charm Earrings",  price: "$22", category: "Jewelry",
-      img: "assets/coco-and-kal/7b54d8d20a.jpg",
-      note: "Gold hoops with shells & charms — mix and match." },
-
-    { name: "Little Charms Earrings", price: "$24", category: "Jewelry",
-      img: "assets/coco-and-kal/d0de878685.jpg",
-      note: "Tiny treasures for your ears — pick your charm!",
-      images: [
-        "assets/coco-and-kal/d0de878685.jpg",
-        "assets/coco-and-kal/7b54d8d20a.jpg",
-      ],
-      description: [
-        "Every pair is strung by Courtney's own two hands, one charm at a time. She makes a small batch of each charm for every market — usually five to ten pairs — so when a charm runs out, it's just resting until the next batch.",
-        "Gold-filled hoops, so they're kind to sensitive ears. Mix and match — nobody said your ears have to agree with each other.",
-      ],
-      options: [
-        { name: "Charm", values: [
-          "Pearl", "Bow", "Sailboat", "Turquoise", "Sand Dollar",
-          "Gold Seashell", "Starfish", "Daisy", "Cherry", "Lemon",
-          "Heart", "Anchor", "Sea Glass", "Butterfly", "Little Bird",
-        ] },
-      ],
+    { name: "Small Fish Huggie Hoop Earrings",
+      price: "$22", category: "Earrings",
+      img: "assets/coco-and-kal/pdp-small-fish-huggie-hoop-earrings-gold.jpg",
+      options: [ { name: "Metal", values: ["Gold", "Silver"] } ],
       variants: [
-        /* just keep these counts fresh around markets — anything
-           not listed shows the normal handmade note */
-        { match: ["Pearl"],         stock: 8 },
-        { match: ["Bow"],           stock: 6 },
-        { match: ["Sailboat"],      stock: 5 },
-        { match: ["Turquoise"],     stock: 9 },
-        { match: ["Sand Dollar"],   stock: 2 },
-        { match: ["Gold Seashell"], stock: 7 },
-        { match: ["Starfish"],      stock: 10 },
-        { match: ["Cherry"],        stock: 1 },
-        { match: ["Lemon"],         stock: 0 },
-        { match: ["Butterfly"],     stock: 0 },
-        { match: ["Gold Seashell"], price: "$26" },
-        { match: ["Pearl"],         price: "$26" },
+        { match: ["Gold"],   img: "assets/coco-and-kal/pdp-small-fish-huggie-hoop-earrings-gold.jpg",   stock: 6 },
+        { match: ["Silver"], img: "assets/coco-and-kal/pdp-small-fish-huggie-hoop-earrings-silver.jpg", stock: 4 },
       ] },
 
-    { name: "Garden Cottage Print",   price: "$18", category: "Art Prints",
-      img: "assets/coco-and-kal/f6297388ea.jpg",
-      note: "Original watercolor, printed on thick cotton paper.",
+    { name: "\"Life is Butter With You\" Birthday Celebration 4x6 Folded Card",
+      price: "$6", category: "Greeting Cards",
+      img: "assets/coco-and-kal/pdp-life-is-butter-with-you-birthday-card-1.jpg",
       images: [
-        "assets/coco-and-kal/f6297388ea.jpg",
-        "assets/coco-and-kal/7ffd24a080.jpg",
-        "assets/coco-and-kal/c9e900fd60.jpg",
-      ],
-      description: [
-        "Painted by Kali one slow summer morning, this little cottage is for everyone who dreams of a garden gate of their own.",
-        "Printed on thick, lightly textured cotton paper that makes the watercolor feel like the original.",
-      ],
-      options: [
-        { name: "Size", values: ["5×7\"", "8×10\"", "11×14\""] },
-      ],
-      variants: [
-        { match: ["5×7\""],   price: "$14" },
-        { match: ["11×14\""], price: "$28" },
+        "assets/coco-and-kal/pdp-life-is-butter-with-you-birthday-card-1.jpg",
+        "assets/coco-and-kal/pdp-life-is-butter-with-you-birthday-card-2.jpg",
       ] },
 
-    { name: "Wildflower Bunch Print", price: "$16", category: "Art Prints",
-      img: "assets/coco-and-kal/c9e900fd60.jpg",
-      note: "A bouquet that never wilts. 5×7\"." },
-
-    /* ── PARKED: Paper Goods category (removed per review, Sept 2026).
-       To bring it back, delete this line and the closing line below.
-    { name: "Everyday Card Set",      price: "$14", category: "Paper Goods",
-      img: "assets/coco-and-kal/8eaaa9bf19.jpg",
-      note: "Six hand-painted cards for thank-yous & just-becauses." },
-
-    { name: "Save-the-Date Suite",    price: "from $45", category: "Paper Goods",
-      img: "assets/coco-and-kal/77aafcbcc6.jpg",
-      note: "Custom illustrated invites for your big day. Ask us!",
+    { name: "\"Glad We're Tight\" Thank You Friendship 4x6 Folded Card",
+      price: "$6", category: "Greeting Cards",
+      img: "assets/coco-and-kal/pdp-glad-were-tight-thank-you-friendship-card-1.jpg",
       images: [
-        "assets/coco-and-kal/77aafcbcc6.jpg",
-        "assets/coco-and-kal/8bfb9b95fb.jpg",
-        "assets/coco-and-kal/99373f63a5.jpg",
-      ],
-      description: [
-        "Custom-illustrated save-the-dates, hand-lettered and made to match your day — chairs, starfish, and all.",
-        "Every suite is designed just for you. Come chat with us at a market or send us a note to get started!",
-      ],
-      options: [
-        { name: "Set size", values: ["25 cards", "50 cards", "100 cards"] },
-      ],
-      variants: [
-        { match: ["25 cards"],  price: "$45" },
-        { match: ["50 cards"],  price: "$80" },
-        { match: ["100 cards"], price: "$140" },
+        "assets/coco-and-kal/pdp-glad-were-tight-thank-you-friendship-card-1.jpg",
+        "assets/coco-and-kal/pdp-glad-were-tight-thank-you-friendship-card-2.jpg",
+        "assets/coco-and-kal/pdp-glad-were-tight-thank-you-friendship-card-3.jpg",
       ] },
 
-    { name: "Striped Matchboxes",     price: "$6", category: "Paper Goods",
-      img: "assets/coco-and-kal/8024483342.jpg",
-      note: "The cutest little favor — strike up a gathering." },
-    ── end parked Paper Goods ── */
+    { name: "Red Heart Beaded Necklace",
+      price: "$26", category: "Necklaces", metal: "Silver", oneOfAKind: true,
+      img: "assets/coco-and-kal/pdp-red-heart-beaded-necklace.jpg",
+      specs: [ ["Length", "18 inches"], ["Bead Type", "Glass"] ] },
+
+    { name: "Lake Harriet Sailboats 11x14 Watercolor Print",
+      price: "$34", category: "Art Prints",
+      img: "assets/coco-and-kal/pdp-lake-harriet-sailboats-11x14-watercolor-print-1.jpg",
+      images: [
+        "assets/coco-and-kal/pdp-lake-harriet-sailboats-11x14-watercolor-print-1.jpg",
+        "assets/coco-and-kal/pdp-lake-harriet-sailboats-11x14-watercolor-print-2.jpg",
+      ],
+      specs: [ ["Size", "11x14 inches"] ] },
   ],
 
   /* ──────────────────────────────────────────────
@@ -1783,7 +1978,7 @@ function initFooter() {
   $$("a.ig-link").forEach(a => { a.href = C.general.instagramUrl; });
   $(".newsletter", f)?.addEventListener("submit", e => {
     e.preventDefault();
-    toast("Thanks for joining the table! ♥ (Sign-ups go live with our shop)");
+    toast("Thanks for joining the table! ♥");
     e.target.reset();
   });
 
@@ -1834,30 +2029,62 @@ function initDrag() {
   });
 }
 
-/* ---------- product card ---------- */
-function productUrl(p) { return "product.html?p=" + encodeURIComponent(p.name); }
+/* ---------- shop helpers ---------- */
+const slug = (s) => String(s).toLowerCase().replace(/&/g, "and").replace(/['"’“”]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function productUrl(p) { return "product.html?p=" + slug(p.name); }
+function findProduct(key) { return C.products.find(x => slug(x.name) === key || x.name === key); }
+function catOf(name) { return C.categories.find(c => c.name === name) || {}; }
+const priceNum = (s) => parseFloat(String(s).replace(/[^0-9.]/g, "")) || 0;
+const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 
+function productImages(p) {
+  const list = [...(p.images || [])];
+  (p.variants || []).forEach(v => { if (v.img && !list.includes(v.img)) list.push(v.img); });
+  if (!list.length && p.img) list.push(p.img);
+  return list;
+}
+function totalStock(p) {
+  if (p.soldOut === true) return 0;
+  if (p.oneOfAKind) return 1;
+  const counts = (p.variants || []).map(v => v.stock).filter(n => n !== undefined);
+  return counts.length ? counts.reduce((a, b) => a + b, 0) : undefined;
+}
+/* the little script line on a product card: "2 colors", "gold or silver", "blank inside"… */
+function cardHint(p) {
+  const o = (p.options || [])[0];
+  if (o) {
+    if (/metal/i.test(o.name)) return o.values.join(" or ").toLowerCase();
+    return o.values.length + " " + o.name.toLowerCase() + "s";
+  }
+  return catOf(p.category).cardNote || "";
+}
+
+/* a color / metal dot. Known names get a color; anything else shows that choice's photo */
+function swatchDot(value, img) {
+  const key = Object.keys(C.swatches).find(k => k.toLowerCase() === String(value).toLowerCase());
+  if (key) return `<span class="dot" style="background:${C.swatches[key]}" title="${esc(value)}"></span>`;
+  if (img) return `<span class="dot"><img src="${esc(img)}" alt=""></span>`;
+  return "";
+}
+
+/* ---------- product card ---------- */
 function productCard(p) {
-  const card = el(`
-    <div class="product-card reveal" data-cat="${esc(p.category)}">
-      <div class="frame">
-        ${p.soldOut === true ? '<span class="sold-banner">sold out ♥</span>' : ""}
-        <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
-      </div>
+  const soldOut = totalStock(p) === 0;
+  const flag = soldOut ? '<span class="sold-banner">sold out ♥</span>'
+    : p.oneOfAKind ? '<span class="tag-flag">one of a kind</span>' : "";
+  const dots = ((p.options || [])[0] || { values: [] }).values.map(v => swatchDot(v, null)).join("");
+  const hint = cardHint(p);
+  return el(`
+    <a class="product-card reveal" href="${productUrl(p)}" data-cat="${esc(p.category)}">
+      <div class="frame">${flag}<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
       <h3>${esc(p.name)}</h3>
-      <p class="note">${esc(p.note || "")}</p>
+      ${hint ? `<p class="note">${esc(hint)}</p>` : ""}
+      ${dots ? `<div class="card-dots">${dots}</div>` : ""}
       <div class="row">
         <span class="pr">${esc(p.price)}</span>
-        <a class="btn small" href="${productUrl(p)}">View ★</a>
+        <span class="btn small">View ★</span>
       </div>
-    </div>`);
-  card.style.cursor = "pointer";
-  card.addEventListener("click", e => {
-    if (e.target.closest("a")) return;
-    const link = card.querySelector("a.btn");
-    link.click();
-  });
-  return card;
+    </a>`);
 }
 
 /* ---------- page renderers ---------- */
@@ -1959,51 +2186,52 @@ function initPostModal() {
 }
 
 function renderShop() {
-  $("#shop-intro").textContent = C.shopIntro;
-  const grid = $("#shop-grid");
-  grid.append(...C.products.map(productCard));
-
-  // filters (built automatically from your categories)
-  const cats = ["Everything", ...new Set(C.products.map(p => p.category))];
+  $("#shop-grid").append(...C.products.map(productCard));
   const row = $("#filter-row");
-  const urlCat = new URLSearchParams(location.search).get("c");
-  cats.forEach(cat => {
-    const b = el(`<button class="filter-btn" type="button">${esc(cat)}</button>`);
-    b.addEventListener("click", () => applyFilter(cat, b));
-    row.appendChild(b);
+  ["Everything", ...C.categories.map(c => c.name)].forEach(cat => {
+    const href = cat === "Everything" ? "shop.html" : "shop.html?c=" + slug(cat);
+    row.appendChild(el(`<a class="filter-btn" href="${href}" data-cat="${esc(cat)}">${esc(cat)}</a>`));
   });
-  function applyFilter(cat, btn) {
-    $$(".filter-btn", row).forEach(b => b.classList.toggle("active", b === btn));
-    $$(".product-card", grid).forEach(c => {
-      c.classList.toggle("hide", cat !== "Everything" && c.dataset.cat !== cat);
-    });
-  }
-  const startBtn = [...row.children].find(b => b.textContent === urlCat) || row.children[0];
-  applyFilter(startBtn.textContent, startBtn);
-
+  setShopCategory("");
 }
+
+/* Each category is its own landing page: the title, intro and grid all switch. */
+window.setShopCategory = function (key) {
+  const c = C.categories.find(x => slug(x.name) === key || x.name === key);
+  const cat = c ? c.name : "Everything";
+  $("#shop-kicker").textContent = c ? c.kicker : C.shop.kicker;
+  $("#shop-title").textContent = c ? c.title : C.shop.title;
+  $("#shop-intro").textContent = c ? c.intro : C.shopIntro;
+  $$(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+  let shown = 0;
+  $$("#shop-grid .product-card").forEach(card => {
+    const hide = cat !== "Everything" && card.dataset.cat !== cat;
+    card.classList.toggle("hide", hide);
+    if (!hide) shown++;
+  });
+  $("#shop-grid").classList.toggle("few", shown < 4);
+};
 
 /* ---------- product detail page (PDP) ----------
-   One standard template, auto-filled from each product in
-   content.js. Options/variants mirror Shopify's model, so this
-   ports 1:1 when the real store goes live. */
-function renderProduct() {
-  const name = new URLSearchParams(location.search).get("p");
-  renderProductPage(name);
-}
+   One template for every product. What changes by category:
+   · Earrings   → color / metal picker with a swatch dot, small-batch stock count
+   · Necklaces  → one of a kind (no picker, no quantity), length + bead type
+   · Cards      → quantity picker, shared copy
+   · Art prints → size in the details, shared copy
+   Options/variants mirror Shopify's model, so this ports 1:1. */
+function renderProduct() { renderProductPage(""); }
 
-window.renderProductPage = function (name) {
-  const p = C.products.find(x => x.name === name) || C.products[0];
+window.renderProductPage = function (key) {
+  const p = findProduct(key) || C.products[0];
+  const cat = catOf(p.category);
   const opts = p.options || [];
-  const images = p.images || [p.img];
-
-  // current selection: first value of every option
+  const images = productImages(p);
   const sel = {};
   opts.forEach(o => { sel[o.name] = o.values[0]; });
+  let qty = 1;
 
-  // merge every matching variant override (later rules win)
   function resolve(selection) {
-    const out = { price: p.price, img: null, soldOut: p.soldOut === true, stock: undefined };
+    const out = { price: p.price, img: null, soldOut: p.soldOut === true, stock: p.oneOfAKind ? 1 : p.stock };
     (p.variants || []).forEach(v => {
       const hit = v.match.every((m, i) => m === "*" || (opts[i] && m === selection[opts[i].name]));
       if (hit) {
@@ -2016,6 +2244,8 @@ window.renderProductPage = function (name) {
     if (out.stock === 0) out.soldOut = true;
     return out;
   }
+  const variantLabel = () => opts.map(o => sel[o.name]).join(" / ");
+  const lineKey = () => slug(p.name) + "|" + variantLabel();
 
   // ----- static parts -----
   document.title = p.name + " — Coco & Kal";
@@ -2023,11 +2253,14 @@ window.renderProductPage = function (name) {
   crumb.innerHTML = "";
   crumb.append(
     el(`<a href="shop.html">Shop</a>`), el(`<span class="sep">★</span>`),
-    el(`<a href="shop.html?c=${encodeURIComponent(p.category)}">${esc(p.category)}</a>`),
+    el(`<a href="shop.html?c=${slug(p.category)}">${esc(p.category)}</a>`),
     el(`<span class="sep">★</span>`), el(`<span class="here">${esc(p.name)}</span>`));
   $("#pdp-cat").textContent = p.category;
   $("#pdp-title").textContent = p.name;
-  $("#pdp-note").textContent = p.note || "";
+  $("#pdp-title").classList.toggle("long", p.name.length > 44);
+  const metal = () => sel["Metal"] || p.metal;
+  $("#pdp-note").textContent = (cat.copyByMetal && cat.copyByMetal[metal()]) || cat.copy || "";
+  $("#pdp-flag").textContent = p.oneOfAKind ? "one of a kind" : "";
 
   // ----- gallery -----
   const mainImg = $("#pdp-img");
@@ -2042,12 +2275,17 @@ window.renderProductPage = function (name) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "pdp-thumb"; b.dataset.src = src;
     b.innerHTML = `<img src="${esc(src)}" alt="" loading="lazy">`;
-    b.addEventListener("click", () => showImage(src));
+    b.addEventListener("click", () => {
+      // tapping a color's photo also picks that color
+      const v = (p.variants || []).find(x => x.img === src);
+      if (v && opts.length) { v.match.forEach((m, i) => { if (m !== "*") sel[opts[i].name] = m; }); qty = 1; update(); }
+      showImage(src);
+    });
     thumbs.appendChild(b);
   });
   thumbs.style.display = images.length > 1 ? "" : "none";
 
-  // ----- options -----
+  // ----- options (with a color dot when the choice is a color or metal) -----
   const optHolder = $("#pdp-options");
   optHolder.innerHTML = "";
   opts.forEach((o, oi) => {
@@ -2059,62 +2297,92 @@ window.renderProductPage = function (name) {
     pills.className = "opt-pills";
     o.values.forEach(v => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "opt-pill"; b.textContent = v;
-      b.addEventListener("click", () => { sel[o.name] = v; update(); });
+      b.type = "button"; b.className = "opt-pill"; b.dataset.value = v;
+      const trial = {}; opts.forEach((x, xi) => { trial[x.name] = xi === oi ? v : x.values[0]; });
+      const dot = swatchDot(v, resolve(trial).img);
+      if (dot) { b.classList.add("swatch"); b.innerHTML = dot + `<span>${esc(v)}</span>`; }
+      else b.textContent = v;
+      b.addEventListener("click", () => { sel[o.name] = v; qty = 1; update(); });
       pills.appendChild(b);
     });
     group.appendChild(pills);
-    group.dataset.opt = o.name;
     group._label = label;
     optHolder.appendChild(group);
   });
 
-  // ----- live update on selection -----
+  // ----- quantity + add to bag -----
+  const qtyBox = $("#pdp-qty");
   const addBtn = $("#pdp-add");
   const newAdd = addBtn.cloneNode(true);       // drop old listeners on re-render
   addBtn.replaceWith(newAdd);
-  newAdd.addEventListener("click", () => toast(C.general.shopComingSoon));
+  const newQty = qtyBox.cloneNode(true);
+  qtyBox.replaceWith(newQty);
+  const [minus, plus] = $$("button", newQty);
+  const inBag = () => (BAG.find(l => l.key === lineKey()) || { qty: 0 }).qty;
+  const room = (v) => v.stock === undefined ? 99 : Math.max(0, v.stock - inBag());
+  minus.addEventListener("click", () => { qty = Math.max(1, qty - 1); update(); });
+  plus.addEventListener("click", () => { qty = Math.min(room(resolve(sel)), qty + 1); update(); });
+  newAdd.addEventListener("click", () => {
+    const v = resolve(sel);
+    if (v.soldOut || room(v) < 1) return;
+    addToBag({ key: lineKey(), name: p.name, variant: variantLabel(), price: priceNum(v.price),
+               img: v.img || images[0], qty, max: v.stock, url: productUrl(p) });
+    qty = 1; update();
+  });
 
   function update() {
     const v = resolve(sel);
+    const left = room(v);
     $("#pdp-price").textContent = v.price;
     showImage(v.img || images[0]);
-    let note = C.pdp.stockNote;
-    if (v.soldOut) note = C.pdp.soldOutNote;
-    else if (v.stock !== undefined) {
-      const tpl = v.stock <= 2 ? C.pdp.lowStockNote : C.pdp.stockCountNote;
-      note = tpl.replace("{n}", v.stock);
-    }
-    $("#pdp-stock").textContent = note;
-    $("#pdp-stock").classList.toggle("soldout", v.soldOut);
-    $("#pdp-stock").classList.toggle("lowstock", !v.soldOut && v.stock !== undefined && v.stock <= 2);
-    newAdd.disabled = v.soldOut;
-    newAdd.textContent = v.soldOut ? "Sold out ♥" : "Add to bag";
+    $("#pdp-note").textContent = (cat.copyByMetal && cat.copyByMetal[metal()]) || cat.copy || "";
 
+    // stock line
+    let note = "";
+    if (v.soldOut) note = p.oneOfAKind ? C.pdp.oneOfAKindSoldNote : C.pdp.soldOutNote;
+    else if (p.oneOfAKind) note = C.pdp.oneOfAKindNote;
+    else if (v.stock !== undefined) note = (v.stock <= 2 ? C.pdp.lowStockNote : (cat.stockNote || C.pdp.stockCountNote)).replace("{n}", v.stock);
+    const stock = $("#pdp-stock");
+    stock.textContent = note;
+    stock.classList.toggle("soldout", v.soldOut);
+    stock.classList.toggle("lowstock", !v.soldOut && !p.oneOfAKind && v.stock !== undefined && v.stock <= 2);
+
+    // quantity + button
+    const allInBag = !v.soldOut && left < 1;
+    newQty.hidden = v.soldOut || p.oneOfAKind || allInBag;
+    qty = Math.min(qty, Math.max(1, left));
+    $(".n", newQty).textContent = qty;
+    minus.disabled = qty <= 1;
+    plus.disabled = qty >= left;
+    newAdd.disabled = v.soldOut || allInBag;
+    newAdd.textContent = v.soldOut ? "Sold out ♥" : allInBag ? (p.oneOfAKind ? "It's in your bag ♥" : "All of these are in your bag ♥") : "Add to bag";
+
+    // option pills
     $$(".opt-group", optHolder).forEach((group, oi) => {
       const o = opts[oi];
       group._label.textContent = o.name + ": " + sel[o.name];
       $$(".opt-pill", group).forEach(pill => {
-        pill.classList.toggle("active", pill.textContent === sel[o.name]);
-        // grey out values that would be sold out with the other current picks
-        const trial = { ...sel, [o.name]: pill.textContent };
-        pill.classList.toggle("soldout", resolve(trial).soldOut);
+        pill.classList.toggle("active", pill.dataset.value === sel[o.name]);
+        pill.classList.toggle("soldout", resolve({ ...sel, [o.name]: pill.dataset.value }).soldOut);
       });
     });
+
+    // the details
+    const bullets = [...(cat.bullets || [])];
+    if (cat.metalBullets && cat.metalBullets[metal()]) bullets.push(cat.metalBullets[metal()]);
+    const specs = (p.specs || []).map(([k, val]) => `<li><b>${esc(k)}:</b> ${esc(val)}</li>`);
+    const list = [...specs, ...bullets.map(b => `<li>${esc(b)}</li>`)].join("");
+    $("#pdp-details").innerHTML = list ? `<h4>${esc(C.pdp.detailsTitle)}</h4><ul class="pdp-bullets">${list}</ul>` : "";
   }
+  window.refreshPdp = update;
   update();
 
   // ----- accordions -----
   const acc = $("#pdp-accordions");
   acc.innerHTML = "";
-  const description = p.description || (p.note ? [p.note] : []);
-  if (description.length) acc.append(el(`
-    <details class="acc" open><summary>${esc(C.pdp.detailsTitle)}</summary>
-      <div>${description.map(d => `<p>${esc(d)}</p>`).join("")}</div>
-    </details>`));
   acc.append(el(`
     <details class="acc"><summary>${esc(C.pdp.shippingTitle)}</summary>
-      <div><p>${esc(C.pdp.shippingText)}</p></div>
+      <div><p>${esc(C.pdp.shippingText)}</p><p>${esc(C.pdp.returnsText)} <a href="shipping-returns.html">${esc(C.pdp.policyLink)}</a></p></div>
     </details>`));
 
   // ----- related products -----
@@ -2128,8 +2396,76 @@ window.renderProductPage = function (name) {
       <img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" draggable="false">
       <div class="nm">${esc(x.name)}</div><div class="pr">${esc(x.price)}</div>
     </a>`)));
-  window.scrollTo(0, 0);
 };
+
+/* ---------- the bag (slide-out cart) ----------
+   Preview only: on Shopify these lines are the real cart and
+   the button goes to Shopify's secure checkout. */
+const BAG = [];
+function addToBag(line) {
+  const hit = BAG.find(l => l.key === line.key);
+  if (hit) hit.qty += line.qty; else BAG.push(line);
+  renderBag(); openBag();
+  const btn = $(".nav-bag"); btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
+}
+function renderBag() {
+  const count = BAG.reduce((n, l) => n + l.qty, 0);
+  const badge = $(".nav-bag .count");
+  badge.textContent = count; badge.hidden = count === 0;
+  $(".nav-bag").setAttribute("aria-label", count ? `Open your bag (${count})` : "Open your bag");
+  const holder = $("#bag-items");
+  holder.innerHTML = "";
+  if (!BAG.length) {
+    holder.append(el(`<div class="bag-empty"><img src="assets/coco-and-kal/ce3fcc21dd.png" alt=""><p>${esc(C.bag.empty)}</p><a class="btn" href="shop.html">${esc(C.bag.emptyButton)}</a></div>`));
+  }
+  BAG.forEach(l => {
+    const one = l.max === 1;
+    const row = el(`
+      <div class="bag-line">
+        <a href="${l.url}"><img src="${esc(l.img)}" alt=""></a>
+        <div>
+          <div class="nm">${esc(l.name)}</div>
+          ${l.variant ? `<div class="vr">${esc(l.variant)}</div>` : ""}
+          <div class="ctl">
+            ${one ? `<span class="vr">${esc(C.bag.oneOfAKind)}</span>` : `<div class="qty"><button type="button" aria-label="One less">−</button><span class="n">${l.qty}</span><button type="button" aria-label="One more"${l.max !== undefined && l.qty >= l.max ? " disabled" : ""}>+</button></div>`}
+            <span class="pr">${money(l.price * l.qty)}</span>
+          </div>
+          <button class="rm" type="button">remove</button>
+        </div>
+      </div>`);
+    const btns = $$(".qty button", row);
+    if (btns.length) {
+      btns[0].addEventListener("click", () => { l.qty--; if (l.qty < 1) BAG.splice(BAG.indexOf(l), 1); bagChanged(); });
+      btns[1].addEventListener("click", () => { l.qty++; bagChanged(); });
+    }
+    $(".rm", row).addEventListener("click", () => { BAG.splice(BAG.indexOf(l), 1); bagChanged(); });
+    holder.append(row);
+  });
+  $("#bag-foot").hidden = !BAG.length;
+  $("#bag-total").textContent = money(BAG.reduce((n, l) => n + l.price * l.qty, 0));
+}
+function bagChanged() { renderBag(); if (window.refreshPdp) window.refreshPdp(); }
+function openBag()  { $(".bag").classList.add("open"); $(".bag-scrim").classList.add("open"); $(".bag").setAttribute("aria-hidden", "false"); }
+function closeBag() { $(".bag").classList.remove("open"); $(".bag-scrim").classList.remove("open"); $(".bag").setAttribute("aria-hidden", "true"); }
+function initBag() {
+  $(".nav-bag").addEventListener("click", openBag);
+  $(".bag-close").addEventListener("click", closeBag);
+  $(".bag-scrim").addEventListener("click", closeBag);
+  $(".bag-keep").addEventListener("click", closeBag);
+  window.addEventListener("keydown", e => { if (e.key === "Escape") closeBag(); });
+  $("#bag-checkout").addEventListener("click", () => toast(C.bag.checkoutPreview));
+  $(".bag").addEventListener("click", e => { if (e.target.closest("a[href]")) closeBag(); });
+  renderBag();
+
+  /* between-drops sign-up + the preview-only open/closed switch */
+  $$(".drop-form").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); toast(C.drop.thanks); e.target.reset(); }));
+  const sw = $("#preview-shop-switch");
+  sw.addEventListener("click", () => {
+    const closed = document.body.classList.toggle("shop-closed");
+    sw.textContent = closed ? "between drops" : "open";
+    if (closed) closeBag();
+  });
+}
 
 function renderEvents() {
   $("#events-intro").textContent = C.eventsIntro;
@@ -2173,7 +2509,7 @@ function renderJournal() {
 
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  initNav(); initTicker(); initFooter();
+  initNav(); initTicker(); initFooter(); initBag();
   const page = document.body.dataset.page;
   if (page === "home")    renderHome();
   if (page === "shop")    renderShop();
@@ -2192,19 +2528,23 @@ document.addEventListener("DOMContentLoaded", () => {
   initDrag();
   document.querySelectorAll(".reveal").forEach(x => x.classList.add("in"));
   const views = document.querySelectorAll(".pageview");
-  function show(name, qp) {
+  const known = [...views].map(v => v.dataset.view);
+
+  function show(name, arg) {
+    if (!known.includes(name)) name = "home";
     views.forEach(v => v.hidden = v.dataset.view !== name);
     document.querySelectorAll(".nav-links a").forEach(a => {
       const t = (a.getAttribute("href") || "").split("?")[0].replace(".html","");
-      a.classList.toggle("active", (t === "index" ? "home" : t) === name);
+      a.classList.toggle("active", (t === "index" ? "home" : t) === name || (t === "shop" && name === "product"));
     });
+    if (name === "shop") setShopCategory(arg || "");
+    if (name === "product") renderProductPage(arg || "");
     window.scrollTo(0, 0);
-    if (name === "shop" && qp.c) {
-      const btn = [...document.querySelectorAll(".filter-btn")].find(b => b.textContent === qp.c);
-      if (btn) btn.click();
-    }
-    if (name === "product" && qp.p) renderProductPage(qp.p);
     document.querySelectorAll(".reveal").forEach(x => x.classList.add("in"));
+  }
+  function fromHash() {
+    const parts = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+    show(parts[0] || "home", parts[1]);
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[href]");
@@ -2213,13 +2553,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!href.includes(".html")) return;
     e.preventDefault();
     const [file, q] = href.split("?");
-    const name = file.replace(".html","");
+    let name = file.replace(".html","");
+    if (name === "index") name = "home";
     const qp = q ? Object.fromEntries(new URLSearchParams(q)) : {};
-    show(name === "index" ? "home" : name, qp);
+    const arg = qp.c || qp.p;
+    const hash = "#" + name + (arg ? "/" + arg : "");
     document.querySelector(".burger")?.classList.remove("open");
     document.querySelector(".nav-links")?.classList.remove("open");
+    if (location.hash === hash) fromHash(); else location.hash = hash;
   });
-  show("home", {});
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 });
 
 </script>
@@ -2243,7 +2587,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ------------------- CONFIG ------------------- */
   var FIREBASE_URL = 'https://prancer-website-devs-default-rtdb.firebaseio.com';
-  var PAGE_ID = 'coco-and-kal-v16';
+  var PAGE_ID = 'coco-and-kal-v17';
 
   /* ---------------------------------------------- */
 
