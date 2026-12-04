@@ -3000,7 +3000,35 @@ body:not(.show-p2) .nx-formfacts{display:none}
  .pcards.pm3 .pcard .n{font-size:.64rem!important;letter-spacing:.02em!important;min-height:2.7em}
  .nx-deco .d2{background-size:10px 10px}
 }
-</style></head>
+</style><style id="r10-css">
+/* r10 · nutrient holding places: dashed yellow until STAPL_NUTRITION is filled in */
+.nut.hold{background:#FFF1BF repeating-linear-gradient(135deg,rgba(255,199,44,.75) 0 5px,rgba(255,199,44,0) 5px 10px);outline:2px dashed var(--clay);outline-offset:1px;padding:0 .2em;margin:0 .12em;color:#1B1B1D!important;border-radius:2px}
+.statstrip b span.nut{display:inline;margin:0 .08em 0 0;font:inherit;letter-spacing:0;color:inherit}.statstrip b span.nut.hold{color:#1B1B1D}.statstrip b small{display:inline}
+.hero-scoop{order:2;align-self:flex-start;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .7rem;margin-top:1.2rem;padding:.75rem 1rem;max-width:540px;border:2px solid var(--espresso);background:#fff;box-shadow:5px 5px 0 var(--sunshine);font-size:1rem;line-height:1.4;color:var(--espresso)}
+.hero-scoop b{font-family:var(--arch);font-weight:900;font-variation-settings:'wdth' 112;text-transform:uppercase;font-size:1.18rem;line-height:1.15}
+.bb-facts{margin:1.3rem 0 0;padding:.8rem 1rem;border:1px solid rgba(243,241,234,.28);border-left:4px solid var(--sunshine);font-size:.95rem;line-height:1.55;color:var(--bone)}
+.bb-facts b{color:var(--sunshine);font-weight:700}
+.nx-amt{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.nx-scoopline{margin:1.3rem 0 0;max-width:520px;font-size:1.06rem;line-height:1.5;font-weight:600;color:var(--espresso)}
+.nx-punch .s .pn{color:var(--espresso)}
+.nx-punch .s .pb u{background:var(--sunshine)}
+.marcus-note{background:#fff;border:2px solid var(--espresso);box-shadow:8px 8px 0 var(--aqua);padding:2.2rem 2.4rem 1.5rem;margin:0 0 3.2rem;max-width:940px}
+.marcus-note .mn-k{display:block;margin-bottom:1rem;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+.marcus-note .mn-lead{font-family:var(--arch);font-weight:900;font-variation-settings:'wdth' 112;text-transform:uppercase;font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.1;margin:0 0 1.1rem;color:var(--espresso)}
+.marcus-note p{font-size:1.08rem;line-height:1.65;margin:0 0 .9rem;max-width:64ch;color:var(--espresso)}
+.marcus-note .sig{max-width:none;margin-top:.2rem}
+@media(max-width:760px){.marcus-note{padding:1.4rem 1.2rem 1.1rem;box-shadow:5px 5px 0 var(--aqua);margin-bottom:1.8rem}.marcus-note p{font-size:1rem}.hero-scoop{font-size:.95rem;margin-top:.6rem}.hero-scoop b{font-size:1.05rem}}
+</style>
+<script id="r10-nut">
+/* r10 · LABEL NUMBERS. Type the final numbers here (grams, numbers only) and every holding place on the site fills in.
+   fiber = total fiber per scoop. Leave a value empty to keep its holding place showing. */
+window.STAPL_NUTRITION={fiber:'',psyllium:'',solnul:'',acacia:''};
+document.addEventListener('DOMContentLoaded',function(){var N=window.STAPL_NUTRITION||{},f=parseFloat(N.fiber),v={fiber:N.fiber,psyllium:N.psyllium,solnul:N.solnul,acacia:N.acacia};
+if(f>0)v['gap-pct']=String(Math.round(Math.min(f/11.7,1)*100));
+document.querySelectorAll('[data-nut]').forEach(function(e){var x=v[e.getAttribute('data-nut')];if(x){e.textContent=x;e.classList.remove('hold');}});
+if(f>0)document.querySelectorAll('[data-nut-w]').forEach(function(e){e.style.setProperty('--w',Math.min(f/11.7,1)*100+'%');});});
+</script>
+</head>
 <body>
 
 <div class="ticker-wrap">
@@ -3053,6 +3081,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
         
         <h1 class="display "><span class="nx-doubt">Hit your protein? Great.</span><span class="row"><i>Now fix</i></span><span class="row"><i>your fiber<span style="color:var(--clay)">.</span></i></span></h1>
         <p class="hero-lead">You track your lifts, hit your macros, and still skip the single nutrient that helps your body actually use it all. <b>The Daily Value for fiber is 28 grams. The average adult gets 16.3.</b> Let’s close the gap.</p>
+        <p class="hero-scoop"><b><span class="nut hold" data-nut="fiber">[X]</span> g of fiber in one scoop.</b><span>That covers <span class="nut hold" data-nut="gap-pct">[X]</span>% of the 11.7 g daily gap.</span></p>
         <div class="cta-row"><a class="btn btn-sun" href="#shop">Meet Daily Performance Fiber ▸</a><button type="button" class="cta-sub" data-nx-go="nx-test">Run the test ▸</button></div>
       </div>
       <div class="hero-can-stage nx-stage plus rev"><span class="nx-deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></span><div class="canister mini real"><img src="assets/staple-home/stapl-canister.webp" alt="STÄPL Daily Performance Fiber, raspberry, black canister"></div><i class="nx-plus" aria-hidden="true"></i></div>
@@ -3066,20 +3095,20 @@ body:not(.show-p2) .nx-formfacts{display:none}
   <div class="wrap">
     <div class="sec-head rev"><span class="num">01</span><div class="line"></div><span class="mono-label">Inside the scoop</span></div>
     <h2 class="display rev">Three fibers.<br><em>Zero mystery.</em></h2>
-    <p class="lead rev rev-d1">Most fiber products use cheap, low quality fibers from corn or tapioca. Daily Performance Fiber pairs three distinct, clinically studied fibers that have proven impacts on human performance.</p>
+    <p class="lead rev rev-d1">We picked three fibers that each do a different job. Every one is named on the label with the amount.</p>
     <div class="g"><article class="nx-fib nx-flip rev" tabindex="0" role="button" aria-pressed="false" aria-label="Psyllium husk. Flip the card for more.">
   <div class="fc">
-    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-psyllium.jpg" alt="Psyllium husk with a drop of water" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><p>The gold-standard soluble fiber that holds onto water and keeps things moving on schedule.</p><div class="ft"><span class="job">Holds water</span><span class="turn">Flip for more ↻</span></div></div></div>
+    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-psyllium.jpg" alt="Psyllium husk with a drop of water" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><span class="nx-amt"><span class="nut hold" data-nut="psyllium">[X]</span> g per scoop</span><p>The gold-standard soluble fiber that holds onto water and keeps things moving on schedule.</p><div class="ft"><span class="job">Holds water</span><span class="turn">Flip for more ↻</span></div></div></div>
     <div class="face back"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><dl><div><dt>Where it comes from</dt><dd>The outer husks of <i>Plantago ovata</i> seeds.</dd></div><div><dt>What kind of fiber</dt><dd>Soluble, viscous, and gel-forming. Resists heavy fermentation.</dd></div><div><dt>What it does</dt><dd>Binds with water to form a smooth gel, supporting healthy regularity, nutrient absorption, and comfortable digestion.</dd></div><div><dt>Where it works</dt><dd>Top to bottom.</dd></div></dl><span class="turn">↻ Flip back</span></div>
   </div>
 </article><article class="nx-fib nx-flip rev rev-d1" tabindex="0" role="button" aria-pressed="false" aria-label="Resistant potato starch. Flip the card for more.">
   <div class="fc">
-    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-starch.jpg" alt="A potato beside a mound of potato starch" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><p>A prebiotic powerhouse that bypasses upper digestion to feed the good microbes down below.</p><div class="ft"><span class="job">Feeds the gut</span><span class="turn">Flip for more ↻</span></div></div></div>
+    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-starch.jpg" alt="A potato beside a mound of potato starch" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><span class="nx-amt"><span class="nut hold" data-nut="solnul">[X]</span> g per scoop</span><p>A prebiotic powerhouse that bypasses upper digestion to feed the good microbes down below.</p><div class="ft"><span class="job">Feeds the gut</span><span class="turn">Flip for more ↻</span></div></div></div>
     <div class="face back"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><dl><div><dt>Where it comes from</dt><dd>Solnul®, a branded resistant potato starch with published clinical research behind it. Made from whole potatoes, gently processed to keep the starch in its raw, prebiotic state.</dd></div><div><dt>What kind of fiber</dt><dd>Type 2 resistant starch. Your digestive enzymes leave it alone, so it functions as pure prebiotic fiber.</dd></div><div><dt>What it does</dt><dd>Travels intact to the colon, where beneficial gut bacteria ferment it into helpful short-chain fatty acids like butyrate.</dd></div><div><dt>Where it works</dt><dd>The colon.</dd></div></dl><span class="turn">↻ Flip back</span></div>
   </div>
 </article><article class="nx-fib nx-flip rev rev-d2" tabindex="0" role="button" aria-pressed="false" aria-label="Acacia fiber. Flip the card for more.">
   <div class="fc">
-    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-acacia.jpg" alt="Acacia gum beside an acacia twig" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 03</span><h3>Acacia fiber</h3><p>Gentle, slow-fermenting sap fiber that keeps your microbiome happy and helps your glass mix smooth.</p><div class="ft"><span class="job">Mixes clean</span><span class="turn">Flip for more ↻</span></div></div></div>
+    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-acacia.jpg" alt="Acacia gum beside an acacia twig" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 03</span><h3>Acacia fiber</h3><span class="nx-amt"><span class="nut hold" data-nut="acacia">[X]</span> g per scoop</span><p>Gentle, slow-fermenting sap fiber that keeps your microbiome happy and helps your glass mix smooth.</p><div class="ft"><span class="job">Mixes clean</span><span class="turn">Flip for more ↻</span></div></div></div>
     <div class="face back"><span class="nx-tag">Fiber 03</span><h3>Acacia fiber</h3><dl><div><dt>Where it comes from</dt><dd>The naturally dried sap of the <i>Acacia senegal</i> tree (also known as gum arabic).</dd></div><div><dt>What kind of fiber</dt><dd>Soluble, gentle prebiotic fiber. Dissolves cleanly without turning your glass into wallpaper paste.</dd></div><div><dt>What it does</dt><dd>Ferments slowly in the gut (meaning comfort without the bloat) while giving our scoop a clean, easy mix.</dd></div><div><dt>Where it works</dt><dd>The colon.</dd></div></dl><span class="turn">↻ Flip back</span></div>
   </div>
 </article></div>
@@ -3166,9 +3195,10 @@ body:not(.show-p2) .nx-formfacts{display:none}
         
       </div>
       <div class="nx-card cl nx-punch rev rev-d1">
-        <p class="pt">Two plates vs. the <b>11.7 g</b> daily gap</p>
+        <p class="pt">Two plates and a scoop vs. the <b>11.7 g</b> daily gap</p>
         <div class="pr z"><div class="pl"><b>Chicken + eggs</b><span>3 oz chicken breast, 2 large eggs</span></div><div class="pn">0<i>g</i></div><div class="pb"><u style="--w:0%"></u></div><p class="pv">Great for biceps. Nothing for the gap.</p></div>
         <div class="pr w"><div class="pl"><b>Lentils + an apple</b><span>1/2 cup cooked lentils, 1 medium apple</span></div><div class="pn">12.2<i>g</i></div><div class="pb"><u style="--w:100%"></u></div><p class="pv">Gap closed. Whole foods for the win.</p></div>
+        <div class="pr s"><div class="pl"><b>One scoop of STÄPL</b><span>Daily Performance Fiber in a glass of water</span></div><div class="pn"><span class="nut hold" data-nut="fiber">[X]</span><i>g</i></div><div class="pb"><u data-nut-w style="--w:0%"></u></div><p class="pv">Covers <span class="nut hold" data-nut="gap-pct">[X]</span>% of the gap on a chicken-and-rice day.</p></div>
         <p class="pm2">More easy wins: black beans 7.5 g · broccoli 5.1 g · oats 4.1 g</p>
         <p class="nx-src">Source: USDA FoodData Central, SR Legacy. Per 1/2 cup cooked beans, 1 cup cooked broccoli, 1/2 cup dry oats. The 11.7 g gap = 28 g Daily Value minus the 16.3 g US adult daily average.</p>
       </div>
@@ -3197,6 +3227,13 @@ body:not(.show-p2) .nx-formfacts{display:none}
         <svg class="pow" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g opacity=".85"><circle cx="28" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="55" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="82" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="109" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="136" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="163" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="190" cy="24" r="5" fill="#1B1B1D"></circle><circle cx="28" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="55" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="82" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="109" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="136" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="163" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="190" cy="51" r="5" fill="#1B1B1D"></circle><circle cx="28" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="55" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="82" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="109" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="136" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="163" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="190" cy="78" r="5" fill="#1B1B1D"></circle><circle cx="28" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="55" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="82" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="109" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="136" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="163" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="190" cy="105" r="5" fill="#1B1B1D"></circle><circle cx="28" cy="132" r="5" fill="#1B1B1D"></circle><circle cx="55" cy="132" r="5" fill="#1B1B1D"></circle><circle cx="82" cy="132" r="5" fill="#1B1B1D"></circle><circle cx="109" cy="132" r="5" fill="#1B1B1D"></circle><circle cx="136" cy="132" r="5" fill="#1B1B1D"></circle><circle cx="163" cy="132" r="5" fill="#1B1B1D"></circle><circle cx="190" cy="132" r="5" fill="#1B1B1D"></circle></g><rect x="92" y="106" width="356" height="356" fill="#FF6B37" transform="rotate(8 270 284)"></rect><rect x="64" y="80" width="356" height="356" fill="#FFC72C" stroke="#1B1B1D" stroke-width="6" transform="rotate(-3 242 258)"></rect><g fill="#27D4C4"><polygon points="18,396 150,396 138,411 6,411"></polygon><polygon points="18,421 122,421 110,436 6,436"></polygon><polygon points="18,446 94,446 82,461 6,461"></polygon></g><g opacity=".9"><circle cx="392" cy="380" r="5" fill="#27D4C4"></circle><circle cx="418" cy="380" r="5" fill="#27D4C4"></circle><circle cx="444" cy="380" r="5" fill="#27D4C4"></circle><circle cx="470" cy="380" r="5" fill="#27D4C4"></circle><circle cx="496" cy="380" r="5" fill="#27D4C4"></circle><circle cx="392" cy="406" r="5" fill="#27D4C4"></circle><circle cx="418" cy="406" r="5" fill="#27D4C4"></circle><circle cx="444" cy="406" r="5" fill="#27D4C4"></circle><circle cx="470" cy="406" r="5" fill="#27D4C4"></circle><circle cx="496" cy="406" r="5" fill="#27D4C4"></circle><circle cx="392" cy="432" r="5" fill="#27D4C4"></circle><circle cx="418" cy="432" r="5" fill="#27D4C4"></circle><circle cx="444" cy="432" r="5" fill="#27D4C4"></circle><circle cx="470" cy="432" r="5" fill="#27D4C4"></circle><circle cx="496" cy="432" r="5" fill="#27D4C4"></circle><circle cx="392" cy="458" r="5" fill="#27D4C4"></circle><circle cx="418" cy="458" r="5" fill="#27D4C4"></circle><circle cx="444" cy="458" r="5" fill="#27D4C4"></circle><circle cx="470" cy="458" r="5" fill="#27D4C4"></circle><circle cx="496" cy="458" r="5" fill="#27D4C4"></circle></g><rect x="446" y="58" width="34" height="34" fill="none" stroke="#1B1B1D" stroke-width="5" transform="rotate(14 463 75)"></rect></svg>
         <img src="assets/staple-home/019785ddd5.webp" alt="Marcus Filly">
       </div>
+    </div>
+    <div class="marcus-note rev" id="marcus-note">
+      <span class="mn-k">A note from Marcus</span>
+      <p class="mn-lead">Protein is king. But if there was a queen in the nutrient world, it’s fiber.</p>
+      <p>Without it you’ll be chasing a mysterious gap for a long time. It keeps you full. It helps you digest better so your food works for you.</p>
+      <p>And over the past decade it’s the single biggest nutrition lever that has helped my clients feel in control of their hunger, cravings, and consistency.</p>
+      <div class="sig"><img data-sig="r7" class="sig-img first" src="assets/staple-home/marcus-signature-first-black.png" alt="Marcus’s signature" width="1400" height="803" loading="lazy"><span class="sig-cap">Marcus Filly, Founder + Formulator</span></div>
     </div>
     <div class="media-grid">
       <div class="media-slot t1 rev">
@@ -3289,6 +3326,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
             <span class="flav-next"><i>?</i>Flavor 02 · Founders vote post-launch</span>
           </div>
         </div>
+        <p class="bb-facts">Three studied fibers. <b><span class="nut hold" data-nut="fiber">[X]</span> grams per scoop.</b> Solnul® resistant starch. Nothing hidden.</p>
         <div class="opt">
           <label class="active" id="optSub">
             <input type="radio" name="purch" checked="">
@@ -3434,6 +3472,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
           <div class="miss"><b>11.7<small>g</small></b><span>The Daily Gap</span></div>
           <div><b>28<small>g</small></b><span>Daily Value</span></div>
         </div>
+        <p class="nx-scoopline rev rev-d2">One scoop of Daily Performance Fiber covers <b><span class="nut hold" data-nut="fiber">[X]</span> g</b> of that gap.</p>
         
       </div>
       <div class="nx-colr"><div class="nx-card rev rev-d1">
@@ -3519,17 +3558,17 @@ body:not(.show-p2) .nx-formfacts{display:none}
     <p class="lead rev rev-d1">Single-ingredient fiber tubs only do one third of the job. Daily Performance Fiber combines three complementary fibers for full-spectrum gut support, with <b>zero proprietary blends</b> and nothing hidden behind tiny asterisks.</p>
     <div class="g"><article class="nx-fib nx-flip rev" tabindex="0" role="button" aria-pressed="false" aria-label="Psyllium husk. Flip the card for more.">
   <div class="fc">
-    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-psyllium.jpg" alt="Psyllium husk with a drop of water" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><p>The gold-standard soluble fiber that holds onto water and keeps things moving on schedule.</p><div class="ft"><span class="job">Holds water</span><span class="turn">Flip for more ↻</span></div></div></div>
+    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-psyllium.jpg" alt="Psyllium husk with a drop of water" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><span class="nx-amt"><span class="nut hold" data-nut="psyllium">[X]</span> g per scoop</span><p>The gold-standard soluble fiber that holds onto water and keeps things moving on schedule.</p><div class="ft"><span class="job">Holds water</span><span class="turn">Flip for more ↻</span></div></div></div>
     <div class="face back"><span class="nx-tag">Fiber 01</span><h3>Psyllium husk</h3><dl><div><dt>Where it comes from</dt><dd>The outer husks of <i>Plantago ovata</i> seeds.</dd></div><div><dt>What kind of fiber</dt><dd>Soluble, viscous, and gel-forming. Resists heavy fermentation.</dd></div><div><dt>What it does</dt><dd>Binds with water to form a smooth gel, supporting healthy regularity, nutrient absorption, and comfortable digestion.</dd></div><div><dt>Where it works</dt><dd>Top to bottom.</dd></div></dl><span class="turn">↻ Flip back</span></div>
   </div>
 </article><article class="nx-fib nx-flip rev rev-d1" tabindex="0" role="button" aria-pressed="false" aria-label="Resistant potato starch. Flip the card for more.">
   <div class="fc">
-    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-starch.jpg" alt="A potato beside a mound of potato starch" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><p>A prebiotic powerhouse that bypasses upper digestion to feed the good microbes down below.</p><div class="ft"><span class="job">Feeds the gut</span><span class="turn">Flip for more ↻</span></div></div></div>
+    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-starch.jpg" alt="A potato beside a mound of potato starch" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><span class="nx-amt"><span class="nut hold" data-nut="solnul">[X]</span> g per scoop</span><p>A prebiotic powerhouse that bypasses upper digestion to feed the good microbes down below.</p><div class="ft"><span class="job">Feeds the gut</span><span class="turn">Flip for more ↻</span></div></div></div>
     <div class="face back"><span class="nx-tag">Fiber 02 · Solnul®</span><h3>Resistant potato starch</h3><dl><div><dt>Where it comes from</dt><dd>Solnul®, a branded resistant potato starch with published clinical research behind it. Made from whole potatoes, gently processed to keep the starch in its raw, prebiotic state.</dd></div><div><dt>What kind of fiber</dt><dd>Type 2 resistant starch. Your digestive enzymes leave it alone, so it functions as pure prebiotic fiber.</dd></div><div><dt>What it does</dt><dd>Travels intact to the colon, where beneficial gut bacteria ferment it into helpful short-chain fatty acids like butyrate.</dd></div><div><dt>Where it works</dt><dd>The colon.</dd></div></dl><span class="turn">↻ Flip back</span></div>
   </div>
 </article><article class="nx-fib nx-flip rev rev-d2" tabindex="0" role="button" aria-pressed="false" aria-label="Acacia fiber. Flip the card for more.">
   <div class="fc">
-    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-acacia.jpg" alt="Acacia gum beside an acacia twig" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 03</span><h3>Acacia fiber</h3><p>Gentle, slow-fermenting sap fiber that keeps your microbiome happy and helps your glass mix smooth.</p><div class="ft"><span class="job">Mixes clean</span><span class="turn">Flip for more ↻</span></div></div></div>
+    <div class="face front"><div class="ico"><img src="assets/staple-home/fiber-acacia.jpg" alt="Acacia gum beside an acacia twig" loading="lazy"></div><div class="b"><span class="nx-tag">Fiber 03</span><h3>Acacia fiber</h3><span class="nx-amt"><span class="nut hold" data-nut="acacia">[X]</span> g per scoop</span><p>Gentle, slow-fermenting sap fiber that keeps your microbiome happy and helps your glass mix smooth.</p><div class="ft"><span class="job">Mixes clean</span><span class="turn">Flip for more ↻</span></div></div></div>
     <div class="face back"><span class="nx-tag">Fiber 03</span><h3>Acacia fiber</h3><dl><div><dt>Where it comes from</dt><dd>The naturally dried sap of the <i>Acacia senegal</i> tree (also known as gum arabic).</dd></div><div><dt>What kind of fiber</dt><dd>Soluble, gentle prebiotic fiber. Dissolves cleanly without turning your glass into wallpaper paste.</dd></div><div><dt>What it does</dt><dd>Ferments slowly in the gut (meaning comfort without the bloat) while giving our scoop a clean, easy mix.</dd></div><div><dt>Where it works</dt><dd>The colon.</dd></div></dl><span class="turn">↻ Flip back</span></div>
   </div>
 </article></div>
@@ -3788,7 +3827,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
         <div>
           <details open=""><summary>What exactly is Daily Performance Fiber? <span class="pm">+</span></summary><p>It’s our flagship daily fiber supplement: three complementary fibers in a single scoop with a crisp natural raspberry flavor. Mix it in water once a day to back up your digestion, microbiome, and daily nutrition.</p></details>
           <details><summary>Which fibers do you use, and why three? <span class="pm">+</span></summary><p>Every scoop combines <b>psyllium husk</b>, <b>resistant potato starch</b>, and <b>acacia fiber</b>. Single-fiber powders only do one job; pairing gel-forming soluble fiber with two gentle prebiotics supports both smooth regularity and beneficial gut bacteria. Plus, zero proprietary blends: every ingredient is spelled out on the canister.</p></details>
-<details class="p2" data-p2="FAQ: how much fiber is in a scoop (after lab assay)"><summary>How much fiber is in a scoop? <span class="pm">+</span></summary><p>The exact number goes on the label and on this page once the first production lot has been tested.</p></details>
+<details><summary>How much fiber is in a scoop? <span class="pm">+</span></summary><p>One scoop has <span class="nut hold" data-nut="fiber">[X]</span> grams of fiber: <span class="nut hold" data-nut="psyllium">[X]</span> g psyllium husk, <span class="nut hold" data-nut="solnul">[X]</span> g Solnul® resistant potato starch, and <span class="nut hold" data-nut="acacia">[X]</span> g acacia fiber. That covers <span class="nut hold" data-nut="gap-pct">[X]</span>% of the average 11.7 g daily gap. Every amount is printed on the label.</p></details>
           <details><summary>How does it taste? <span class="pm">+</span></summary><p>Think bright, tart, real raspberry, lightly jammy and super refreshing in cold water. Zero chalky grit, zero weird chemical aftertaste. We’re kicking things off with Raspberry, and our Founders will vote on Flavor #2 right after launch.</p></details>
           <details><summary>What is it flavored with? <span class="pm">+</span></summary><p>Real, natural flavors give it that bright raspberry kick. You'll always see the complete ingredient breakdown clearly listed on the tub.</p></details>
           <details class="p2" data-p2="Sweeteners + citric acid (final Supplement Facts panel)"><summary>What is it flavored and sweetened with? <span class="pm">+</span></summary><p>Natural flavors, sweetened with stevia leaf extract and monk fruit extract. No sugar alcohols or sucralose.</p></details>
@@ -3877,7 +3916,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
         <div class="pdp-info">
           <span class="kicker">STÄPL ▸ The First STÄPL</span>
           <h1 class="display nx-pt">Daily<br>Performance<br>Fiber</h1>
-          <ul class="nx-keys"><li>Three fibers</li><li>One daily scoop</li><li>Bright raspberry</li></ul>
+          <ul class="nx-keys"><li><span class="nut hold" data-nut="fiber">[X]</span> g fiber per scoop</li><li>Three fibers</li><li>One daily scoop</li><li>Bright raspberry</li></ul>
           <p class="desc">A crisp, refreshing three-fiber blend that mixes in seconds and tastes like tart raspberry, not gritty orange drywall. Formulated by Functional Bodybuilding founder Marcus Filly to close the #1 nutrient gap in active diets.</p>
           <span class="rating p2" data-p2="Star rating + review count (needs real reviews)"><b>★★★★★</b>&nbsp; Rating + review count</span>
           <div class="presale"><b>Founders Presale opens Dec 1</b><span>Waitlist unlocks 25% off Canister #1 ($44.99). Ships week of Jan 11, 2027.</span></div>
@@ -3892,6 +3931,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
             <span class="flav-next"><i>?</i>Flavor 02 · Founders vote post-launch</span>
           </div>
         </div>
+        <p class="bb-facts">Three studied fibers. <b><span class="nut hold" data-nut="fiber">[X]</span> grams per scoop.</b> Solnul® resistant starch. Nothing hidden.</p>
         <div class="opt">
           <label class="active">
             <input type="radio" name="purch-pdp" checked="">
@@ -3926,10 +3966,10 @@ body:not(.show-p2) .nx-formfacts{display:none}
 
   <section class="statstrip">
     <div class="wrap">
+      <div><b><span class="nut hold" data-nut="fiber">[X]</span><small style="font-size:.5em">g</small></b><span>Fiber per scoop</span></div>
       <div><b>3</b><span>Distinct, named fibers</span></div>
       <div><b>30</b><span>Daily scoops per tub</span></div>
       <div><b>10s</b><span>Scoop, shake, done</span></div>
-      <div><b>1</b><span>Non-negotiable habit</span></div>
       <div><b>30</b><span>Day first-tub guarantee</span></div>
     </div>
   </section>
@@ -4091,6 +4131,7 @@ body:not(.show-p2) .nx-formfacts{display:none}
     <div class="wrap">
       <div class="sec-head rev"><span class="num">I</span><div class="line"></div><span class="mono-label">Do the math</span></div>
       <h2 class="display rev">Less than a<br><em>gas-station coffee.</em></h2>
+      <p class="lead rev rev-d1">Three studied fibers. <span class="nut hold" data-nut="fiber">[X]</span> grams per scoop. Solnul® resistant starch. Nothing hidden.</p>
       <div class="pcards pm3">
         <div class="pcard rev"><span class="n">Founders presale</span><h3 class="math">$1.50 <small>/ scoop</small></h3><p>$44.99 for Canister #1 (25% off exclusively for the Dec 1 waitlist). Renews at $50.99 when you subscribe.</p></div>
         <div class="pcard rev rev-d1"><span class="n">Subscribe · save 15%</span><h3 class="math">$1.70 <small>/ scoop</small></h3><p>$50.99 per canister + free shipping every 30, 60, or 90 days. Skip or cancel anytime.</p></div>
@@ -5375,7 +5416,7 @@ show(0);new MutationObserver(function(){show(Math.min(i,live().length-1))}).obse
 
   /* ------------------- CONFIG ------------------- */
   var FIREBASE_URL = 'https://prancer-website-devs-default-rtdb.firebaseio.com';
-  var PAGE_ID = 'staple-home-next-v8';
+  var PAGE_ID = 'staple-home-next-v9';
 
   /* ---------------------------------------------- */
 
