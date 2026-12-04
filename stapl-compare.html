@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STÄPL · Before and after Marcus's pass</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#1B1B1D;color:#F3F1EA;font-family:"Space Mono",ui-monospace,Menlo,monospace}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem 1rem;border-bottom:3px solid #FFC72C}
+.bar h1{font:900 1rem/1 Archivo,Arial Black,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 .6rem 0 0}
+.bar h1 b{color:#FFC72C}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+button{font:700 .68rem/1 inherit;font-family:inherit;letter-spacing:.12em;text-transform:uppercase;padding:.55rem .75rem;border:2px solid #F3F1EA;background:transparent;color:#F3F1EA;cursor:pointer}
+button.on{background:#FFC72C;border-color:#FFC72C;color:#1B1B1D}
+button:focus-visible{outline:3px solid #2AD4C5;outline-offset:2px}
+.opts{margin-left:auto;display:flex;gap:.4rem;align-items:center}
+.panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#FFC72C;min-height:0}
+.pane{display:flex;flex-direction:column;background:#1B1B1D;min-width:0;min-height:0}
+.pane .lab{padding:.45rem 1rem;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.pane.old .lab{background:#3a3a3d}.pane.new .lab{background:#2AD4C5;color:#1B1B1D}
+.fr{flex:1;position:relative;overflow:hidden;min-height:0;background:#fff}
+iframe{position:absolute;left:0;top:0;border:0;background:#fff;transform-origin:0 0}
+.which{display:none}
+@media(max-width:820px){.panes{grid-template-columns:1fr}.which{display:flex}.panes[data-show=old] .new,.panes[data-show=new] .old{display:none}#sync{display:none}.opts{margin-left:0}}
+</style></head><body>
+<div class="bar">
+  <h1>STÄPL <b>before / after</b></h1>
+  <div class="tabs" id="tabs" role="group" aria-label="Page"></div>
+  <div class="opts">
+    <span class="which" role="group" aria-label="Version"><button data-show="old">Before</button><button data-show="new" class="on">After</button></span>
+    <button id="sync" class="on" aria-pressed="true">Scroll together: on</button>
+  </div>
+</div>
+<div class="panes" id="panes" data-show="new">
+  <div class="pane old"><div class="lab">Before · site as of Dec 4 morning</div><div class="fr"><iframe id="fo" title="Before" src="staple-home-before.html#home"></iframe></div></div>
+  <div class="pane new"><div class="lab">After · Marcus's notes + voice pass</div><div class="fr"><iframe id="fn" title="After" src="staple-home-next.html#home"></iframe></div></div>
+</div>
+<script>
+var PAGES=[['home','Home'],['the-fiber','The Fiber'],['the-athlete','The Athlete'],['faq','FAQ'],['shop','Shop'],['partners','Partners'],['journal','Chalk Talk'],['contact','Contact'],['fbb','FBB page']];
+var fo=document.getElementById('fo'),fn=document.getElementById('fn'),tabs=document.getElementById('tabs'),sync=true,lock=false;
+function go(v){[fo,fn].forEach(function(f){try{f.contentWindow.location.hash='#'+v;f.contentWindow.scrollTo(0,0);}catch(e){}});
+  [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.dataset.v===v);});history.replaceState(null,'','#'+v);}
+PAGES.forEach(function(p){var b=document.createElement('button');b.textContent=p[1];b.dataset.v=p[0];b.onclick=function(){go(p[0]);};tabs.appendChild(b);});
+function link(a,b){try{a.contentWindow.addEventListener('scroll',function(){if(!sync||lock)return;var d=a.contentDocument.documentElement,e=b.contentDocument.documentElement;
+  var r=d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight);lock=true;b.contentWindow.scrollTo(0,r*(e.scrollHeight-e.clientHeight));setTimeout(function(){lock=false;},60);},{passive:true});
+  a.contentWindow.addEventListener('hashchange',function(){var v=a.contentWindow.location.hash.slice(1);if(v&&b.contentWindow.location.hash.slice(1)!==v&&b.contentDocument.querySelector('main[data-view="'+v+'"]')){b.contentWindow.location.hash='#'+v;}
+    [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x.dataset.v===v);});});}catch(e){}}
+fo.addEventListener('load',function(){link(fo,fn);});fn.addEventListener('load',function(){link(fn,fo);});
+document.getElementById('sync').onclick=function(){sync=!sync;this.classList.toggle('on',sync);this.setAttribute('aria-pressed',sync);this.textContent='Scroll together: '+(sync?'on':'off');};
+[].forEach.call(document.querySelectorAll('.which button'),function(b){b.onclick=function(){document.getElementById('panes').dataset.show=b.dataset.show;[].forEach.call(document.querySelectorAll('.which button'),function(x){x.classList.toggle('on',x===b);});};});
+function fit(){[fo,fn].forEach(function(f){var b=f.parentNode,w=b.clientWidth,h=b.clientHeight;if(!w)return;var vw=w<600?w:Math.max(w,1100),k=w/vw;f.style.width=vw+'px';f.style.height=(h/k)+'px';f.style.transform='scale('+k+')';});}
+window.addEventListener('resize',fit);fit();[].forEach.call(document.querySelectorAll('.which button'),function(b){b.addEventListener('click',fit);});
+var h=location.hash.slice(1);go(PAGES.some(function(p){return p[0]===h;})?h:'home');
+</script></body></html>
