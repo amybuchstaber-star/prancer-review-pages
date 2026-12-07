@@ -705,6 +705,88 @@ footer .bottom{border-top:1px solid rgba(247,244,235,.18);padding:22px 0 30px;di
 footer .bottom img{height:28px;width:auto}
 @media (max-width:900px){footer .top{grid-template-columns:1fr 1fr}footer .logo{grid-column:1/-1}}
 
+/* ============ v12: phone-only refinements (Amy's mobile review round, Dec 7) ============ */
+/* Work switcher, stacked layouts: each screenshot sits directly under the project it belongs to */
+@media (max-width:900px){
+  .showgrid{display:flex;flex-direction:column}
+  .picks,.stage{display:contents}
+  .pick:nth-of-type(1){order:1}.stage .shot:nth-child(1){order:2}
+  .pick:nth-of-type(2){order:3}.stage .shot:nth-child(2){order:4}
+  .pick:nth-of-type(3){order:5}.stage .shot:nth-child(3){order:6}
+  .pick:nth-of-type(4){order:7}.stage .shot:nth-child(4){order:8}
+  .pick:nth-of-type(5){order:9}.stage .shot:nth-child(5){order:10}
+  .pick:nth-of-type(6){order:11}.stage .shot:nth-child(6){order:12}
+  .picks .btn{order:20}
+  .pick{width:100%}
+  .pick .ds{transition:none}
+  .pick.on::before{transition:none}
+  .pick::after{content:"+";position:absolute;right:2px;top:26px;font-family:var(--serif);font-size:30px;line-height:1;color:var(--porcelain)}
+  .pick.on::after{content:"";}
+  .pick .nm{padding-right:30px}
+  .stage .shot{position:relative;display:none;opacity:1;transform:none;transition:none;margin:2px 0 26px;pointer-events:auto}
+  .stage .shot.on{display:block}
+  .pick:last-of-type{border-bottom:1px solid var(--ink-30)}
+  .pick.on:last-of-type{border-bottom:0}
+}
+@media (max-width:640px){
+  /* Home hero: photo leads, headline stays above the fold */
+  .hero{padding-top:20px}
+  .hero-art{order:-1;width:min(76%,300px);max-width:none;aspect-ratio:auto;height:clamp(210px,38vh,320px);height:clamp(210px,38svh,320px);margin:0 auto 34px}
+  .hero-art .frame img{object-position:50% 34%}
+  .hero-art .tag{font-size:15px;padding:9px 15px}
+  .hero-art .tag.t1{left:-16%;top:3%}
+  .hero-art .tag.t2{bottom:-16px}
+  .hero-art .rose{right:-24%;width:42%;bottom:-3%}
+  .hero .eyebrow{margin-bottom:14px}
+  .hero h1{margin-bottom:20px}
+  /* Websites hero: the builds lead */
+  .whero{padding-top:22px}
+  .whero .builds{order:-1;max-width:min(300px,42vh);max-width:min(300px,42svh);margin:0 auto 6px}
+  .whero .builds .cap{margin-top:16px;font-size:15px;padding:8px 16px}
+  .whero h1{margin-top:12px}
+}
+.menu .swipe{display:none;align-items:center;gap:12px;margin:14px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--porcelain)}
+.menu .swipe .bar{flex:1;height:2px;background:var(--ink-12);border-radius:2px;position:relative;overflow:hidden}
+.menu .swipe .bar i{position:absolute;left:0;top:0;bottom:0;width:11.1%;background:var(--saddle);border-radius:2px;transition:width .3s var(--ease)}
+.menu .swipe b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}
+@media (max-width:600px){
+  /* What's included: one swipeable row of cards */
+  .menu{padding-bottom:26px}
+  .menu ol{display:flex;grid-template-columns:none;column-gap:0;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 12px;margin:0 -12px;padding:4px 12px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .menu ol::-webkit-scrollbar{display:none}
+  .menu li{flex:0 0 80%;scroll-snap-align:start;border:1px solid var(--ink-12);border-radius:14px;background:var(--chalk);padding:20px 20px 22px}
+  .menu li h3{font-size:23px}
+  .menu .swipe{display:flex}
+  .menu .foot{margin-top:18px;padding-top:20px;font-size:18px}
+}
+@media (max-width:760px){
+  /* Why custom: one tidy card per comparison, with a key on top */
+  .swap{display:grid;gap:12px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--ink-12);box-shadow:0 16px 30px -26px rgba(32,61,98,.55)}
+  .sw>div{gap:11px}
+  .sw .a,.sw.ft .a{padding:12px 16px 11px;font-size:14px;line-height:1.4;text-decoration:none;border-bottom:0;color:var(--ink-70)}
+  .sw .b,.sw.ft .b{padding:14px 16px 16px;font-size:16px;line-height:1.4;font-weight:500;border-bottom:0;margin:0}
+  .sw.hd{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;box-shadow:none;border-radius:0;overflow:visible;margin-bottom:2px}
+  .sw.hd>div,.sw.hd .b{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;margin:0;border:1px solid var(--ink-12)}
+  .sw.hd .a,.sw.hd .b{border-radius:10px}
+  .sw.hd .b{border-color:transparent}
+  .sw.hd h3{display:none}
+  .sw.hd .k{margin:0;font-size:10.5px;letter-spacing:.12em;line-height:1.35}
+  .sw.hd .a::before{content:"✕";color:var(--saddle);font-weight:600}
+  .sw.hd .b::before{content:"✓";color:var(--butter);font-weight:700}
+}
+@media (max-width:560px){
+  /* A few true things: even padding on text tiles, second photo sits lower in the stack */
+  .bento{grid-auto-rows:auto}
+  .bt{justify-content:flex-start}
+  .bt.h2{grid-row:auto}
+  .bt.h2:not(.ph2){padding-top:calc(56% + 34px)}
+  .bt.h2:not(.ph2) .art{width:62%!important}
+  .bt.ph2.h2{min-height:430px}
+  .bento>.bt:nth-child(4){order:1}
+  .bento>.bt:nth-child(n+8){order:2}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
   .rv{opacity:1;transform:none}
@@ -986,7 +1068,7 @@ footer .bottom img{height:28px;width:auto}
         <span class="eyebrow">What's included</span>
         <h2>Everything your store needs to look sharp and sell well.</h2>
       </div>
-      <ol>
+      <ol data-swipe>
         <li><i>No. 1</i><h3>Custom Shopify theme</h3><p>Coded cleanly from your brand up. It loads fast, prioritizes mobile shoppers, and follows Shopify's latest standards.</p></li>
         <li><i>No. 2</i><h3>Full website copywriting</h3><p>You aren't left staring at Lorem Ipsum for two months. I write every headline, product description, FAQ, and About page in your voice after a real conversation about your business.</p></li>
         <li><i>No. 3</i><h3>Operator-led layout strategy</h3><p>Navigation, collection filters, promo banners, and page flow mapped by someone who has watched thousands of shoppers click through live stores.</p></li>
@@ -997,6 +1079,7 @@ footer .bottom img{height:28px;width:auto}
         <li><i>No. 8</i><h3>Recorded hand-off training</h3><p>A 1-on-1 walkthrough inside your own Shopify admin covering how to edit sections, swap images, launch promos, and publish new pages.</p></li>
         <li><i>No. 9</i><h3>60 days of post-launch support</h3><p>Two full months of direct access after launch day so you're covered through your first real promos and updates.</p></li>
       </ol>
+      <p class="swipe" aria-hidden="true"><span>Swipe</span><span class="bar"><i></i></span><b><span data-swipe-n>1</span> of 9</b></p>
       <p class="foot">All nine come standard on every build across both tiers. Nothing here is a surprise add-on.</p>
     </div>
   </div>
@@ -1522,11 +1605,18 @@ document.querySelectorAll('.shot img.full').forEach(i=>i.addEventListener('load'
   const picks=[...document.querySelectorAll('#picks .pick')], shots=[...document.querySelectorAll('#stage .shot')]; if(!picks.length) return;
   let i=0, timer=null, hover=false;
   function set(n){i=(n+picks.length)%picks.length; picks.forEach((p,k)=>p.classList.toggle('on',k===i)); shots.forEach((s,k)=>s.classList.toggle('on',k===i)); sizeShots()}
-  function start(){clearInterval(timer); if(REDUCED) return; timer=setInterval(()=>{if(!hover&&current==='home'&&!document.hidden) set(i+1)},6500)}
-  picks.forEach((p,k)=>{p.addEventListener('click',()=>{set(k);start()})});
+  function start(){clearInterval(timer); if(REDUCED||matchMedia('(max-width:900px)').matches) return; timer=setInterval(()=>{if(!hover&&current==='home'&&!document.hidden) set(i+1)},6500)}
+  const stacked=matchMedia('(max-width:900px)');
+  picks.forEach((p,k)=>{p.addEventListener('click',()=>{set(k);start(); if(stacked.matches) requestAnimationFrame(()=>{const t=p.getBoundingClientRect().top; if(t<84||t>innerHeight*0.45) scrollTo({top:scrollY+t-92,behavior:REDUCED?'auto':'smooth'})})})});
+  stacked.addEventListener('change',start);
   const g=document.querySelector('.showgrid'); g.addEventListener('mouseenter',()=>hover=true); g.addEventListener('mouseleave',()=>hover=false);
   start();
 })();
+// ---- phone: swipe progress for the What's included cards ----
+document.querySelectorAll('[data-swipe]').forEach(sc=>{
+  const wrap=sc.parentElement, bar=wrap.querySelector('.swipe .bar i'), num=wrap.querySelector('[data-swipe-n]'), n=sc.children.length; if(!bar||!num) return;
+  let t=false; sc.addEventListener('scroll',()=>{if(t) return; t=true; requestAnimationFrame(()=>{t=false; const max=sc.scrollWidth-sc.clientWidth; if(max<=0) return; const k=Math.min(n,Math.max(1,Math.round(sc.scrollLeft/max*(n-1))+1)); num.textContent=k; bar.style.width=(k/n*100)+'%'})},{passive:true});
+});
 // ---- tabs ----
 document.querySelectorAll('[data-tabs]').forEach(bar=>{
   const tabs=[...bar.querySelectorAll('.tab')], panes=[...document.querySelector('[data-panes="'+bar.dataset.tabs+'"]').children];
@@ -1564,7 +1654,7 @@ route();
 
   /* ------------------- CONFIG ------------------- */
   var FIREBASE_URL = 'https://prancer-website-devs-default-rtdb.firebaseio.com';
-  var PAGE_ID = 'prancer-home-v11';
+  var PAGE_ID = 'prancer-home-v12';
 
   /* ---------------------------------------------- */
 
