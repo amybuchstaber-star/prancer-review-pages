@@ -150,3 +150,8 @@
 .st-article .prose tbody th{background:transparent;color:var(--espresso);border:0;border-top:1px solid rgba(27,27,29,.14);font-family:var(--arch);font-size:.92rem;letter-spacing:0;text-transform:none}
 .st-article .prose td{border:0;border-top:1px solid rgba(27,27,29,.14)}
 @media(max-width:700px){.st-article .prose .st-stats>div:last-child:nth-child(odd){grid-column:1/-1;border-right:0}}
+
+/* Dec 21 review: wider titles on desktop; yellow block behind the canister so it doesn't merge with the teal on the pack */
+@media(min-width:901px){.st-article .article-head{max-width:min(80vw,100%)}}
+.st-article .stx-cta__art::before{background:var(--sunshine)}
+.st-article .stx-cta__art::after{background:radial-gradient(var(--bone) 2.2px,transparent 2.8px) 0 0/12px 12px;opacity:.75}
